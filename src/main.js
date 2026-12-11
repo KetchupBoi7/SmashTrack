@@ -100,6 +100,7 @@ function draw() {
   root.dataset.view = D.v;
   if (full) {
     full = false;
+    root.classList.remove('starting-bare');
     const bare = TV || U.welcome;
     root.classList.toggle('is-tv', TV);
     root.classList.toggle('is-full', U.fullscreen && D.v === 'score');

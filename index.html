@@ -43,6 +43,10 @@
         var t = p.theme || (JSON.parse(localStorage.getItem('ashs.smashtrack.v1')) || {}).theme;
         if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         if (t === 'light') document.documentElement.dataset.theme = t;
+        // The welcome screen and TV mode have no header: leave it out from the
+        // start, so the page doesn't jump when the app takes over.
+        var first = !localStorage.getItem('ashs.smashtrack.welcome') && !localStorage.getItem('ashs.smashtrack.v1');
+        if (first || /[?&]tv(=|&|$)/.test(location.search)) document.documentElement.classList.add('starting-bare');
       } catch (e) {}
     </script>
   </head>

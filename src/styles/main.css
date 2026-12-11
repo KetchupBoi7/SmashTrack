@@ -901,6 +901,10 @@ select.input {
 }
 /* A note about why there is nothing to fill stays in place, so it never
    floats over a court where it would be hard to read. */
+.starting-bare #top,
+.starting-bare #nav {
+  display: none;
+}
 .action.note {
   position: static;
 }
