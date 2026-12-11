@@ -1,0 +1,470 @@
+{
+ "v": "dash",
+ "players": [
+  {
+   "id": "ikl6rl4",
+   "name": "Ava",
+   "status": "in",
+   "games": 3,
+   "wins": 3,
+   "losses": 0,
+   "streak": 3,
+   "best": 3,
+   "seat": 1796995698702,
+   "cool": 0
+  },
+  {
+   "id": "1scno3d",
+   "name": "Ben",
+   "status": "in",
+   "games": 3,
+   "wins": 1,
+   "losses": 2,
+   "streak": -2,
+   "best": 1,
+   "seat": 1796995698702,
+   "cool": 0
+  },
+  {
+   "id": "52lhkw3",
+   "name": "Chloe",
+   "status": "in",
+   "games": 3,
+   "wins": 2,
+   "losses": 1,
+   "streak": 2,
+   "best": 2,
+   "seat": 1796995698702,
+   "cool": 0
+  },
+  {
+   "id": "2fprxws",
+   "name": "Dev",
+   "status": "in",
+   "games": 3,
+   "wins": 0,
+   "losses": 3,
+   "streak": -3,
+   "best": 0,
+   "seat": 1796995698702,
+   "cool": 0
+  },
+  {
+   "id": "smbh1q1",
+   "name": "Ella",
+   "status": "in",
+   "games": 3,
+   "wins": 3,
+   "losses": 0,
+   "streak": 3,
+   "best": 3,
+   "seat": 1796995699328,
+   "cool": 0
+  },
+  {
+   "id": "colqjy7",
+   "name": "Finn",
+   "status": "in",
+   "games": 3,
+   "wins": 1,
+   "losses": 2,
+   "streak": -2,
+   "best": 1,
+   "seat": 1796995699328,
+   "cool": 0
+  },
+  {
+   "id": "kaw4jv5",
+   "name": "Grace",
+   "status": "in",
+   "games": 3,
+   "wins": 2,
+   "losses": 1,
+   "streak": 2,
+   "best": 2,
+   "seat": 1796995699328,
+   "cool": 0
+  },
+  {
+   "id": "gwoet43",
+   "name": "Hugo",
+   "status": "in",
+   "games": 3,
+   "wins": 1,
+   "losses": 2,
+   "streak": -1,
+   "best": 1,
+   "seat": 1796995699328,
+   "cool": 0
+  },
+  {
+   "id": "1d99i4f",
+   "name": "Ivy",
+   "status": "in",
+   "games": 2,
+   "wins": 1,
+   "losses": 1,
+   "streak": -1,
+   "best": 1,
+   "seat": 1796995698450,
+   "cool": 0
+  },
+  {
+   "id": "0d0ithd",
+   "name": "Jack",
+   "status": "in",
+   "games": 2,
+   "wins": 0,
+   "losses": 2,
+   "streak": -2,
+   "best": 0,
+   "seat": 1796995698450,
+   "cool": 0
+  }
+ ],
+ "pairs": {
+  "1d99i4f": "0d0ithd",
+  "0d0ithd": "1d99i4f"
+ },
+ "courts": [
+  {
+   "id": "c1",
+   "m": {
+    "t1": [
+     "smbh1q1",
+     "kaw4jv5"
+    ],
+    "t2": [
+     "colqjy7",
+     "gwoet43"
+    ],
+    "st": 1796995698919,
+    "tags": [
+     "Longest wait"
+    ],
+    "done": true,
+    "win": "a",
+    "endedAt": 1796995699328,
+    "hid": "7o1u4nu"
+   }
+  },
+  {
+   "id": "c2",
+   "m": {
+    "t1": [
+     "1d99i4f",
+     "1scno3d"
+    ],
+    "t2": [
+     "0d0ithd",
+     "ikl6rl4"
+    ],
+    "st": 1796995698920,
+    "tags": [
+     "Longest wait"
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "m": null
+  }
+ ],
+ "hist": [
+  {
+   "id": "7o1u4nu",
+   "n": 7,
+   "w": [
+    "Ella",
+    "Grace"
+   ],
+   "l": [
+    "Finn",
+    "Hugo"
+   ],
+   "wi": [
+    "smbh1q1",
+    "kaw4jv5"
+   ],
+   "li": [
+    "colqjy7",
+    "gwoet43"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 1",
+   "dur": 1,
+   "ts": 1796995699328,
+   "comp": false
+  },
+  {
+   "id": "3n6dcoy",
+   "n": 6,
+   "w": [
+    "Ava",
+    "Chloe"
+   ],
+   "l": [
+    "Ben",
+    "Dev"
+   ],
+   "wi": [
+    "ikl6rl4",
+    "52lhkw3"
+   ],
+   "li": [
+    "1scno3d",
+    "2fprxws"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 2",
+   "dur": 1,
+   "ts": 1796995698702,
+   "comp": false
+  },
+  {
+   "id": "gh1p7ux",
+   "n": 5,
+   "w": [
+    "Grace",
+    "Hugo"
+   ],
+   "l": [
+    "Ivy",
+    "Jack"
+   ],
+   "wi": [
+    "kaw4jv5",
+    "gwoet43"
+   ],
+   "li": [
+    "1d99i4f",
+    "0d0ithd"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 1",
+   "dur": 1,
+   "ts": 1796995698450,
+   "comp": false
+  },
+  {
+   "id": "8lfj37b",
+   "n": 4,
+   "w": [
+    "Chloe",
+    "Ella"
+   ],
+   "l": [
+    "Dev",
+    "Finn"
+   ],
+   "wi": [
+    "52lhkw3",
+    "smbh1q1"
+   ],
+   "li": [
+    "2fprxws",
+    "colqjy7"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 2",
+   "dur": 1,
+   "ts": 1796995697843,
+   "comp": false
+  },
+  {
+   "id": "7a3xleq",
+   "n": 3,
+   "w": [
+    "Ivy",
+    "Ava"
+   ],
+   "l": [
+    "Jack",
+    "Ben"
+   ],
+   "wi": [
+    "1d99i4f",
+    "ikl6rl4"
+   ],
+   "li": [
+    "0d0ithd",
+    "1scno3d"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 1",
+   "dur": 1,
+   "ts": 1796995697588,
+   "comp": false
+  },
+  {
+   "id": "aftkhpr",
+   "n": 2,
+   "w": [
+    "Ella",
+    "Finn"
+   ],
+   "l": [
+    "Grace",
+    "Hugo"
+   ],
+   "wi": [
+    "smbh1q1",
+    "colqjy7"
+   ],
+   "li": [
+    "kaw4jv5",
+    "gwoet43"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 2",
+   "dur": 1,
+   "ts": 1796995696972,
+   "comp": false
+  },
+  {
+   "id": "q4je6fi",
+   "n": 1,
+   "w": [
+    "Ava",
+    "Ben"
+   ],
+   "l": [
+    "Chloe",
+    "Dev"
+   ],
+   "wi": [
+    "ikl6rl4",
+    "1scno3d"
+   ],
+   "li": [
+    "52lhkw3",
+    "2fprxws"
+   ],
+   "style": "casual",
+   "fmt": "doubles",
+   "lbl": "Court 1",
+   "dur": 1,
+   "ts": 1796995696735,
+   "comp": false
+  }
+ ],
+ "gn": 7,
+ "met": {
+  "52lhkw3|ikl6rl4": 1,
+  "2fprxws|ikl6rl4": 2,
+  "1scno3d|52lhkw3": 2,
+  "1scno3d|2fprxws": 1,
+  "kaw4jv5|smbh1q1": 1,
+  "gwoet43|smbh1q1": 2,
+  "colqjy7|kaw4jv5": 2,
+  "colqjy7|gwoet43": 1,
+  "0d0ithd|1d99i4f": 2,
+  "1d99i4f|1scno3d": 1,
+  "0d0ithd|ikl6rl4": 1,
+  "1scno3d|ikl6rl4": 3,
+  "2fprxws|52lhkw3": 2,
+  "52lhkw3|colqjy7": 1,
+  "2fprxws|smbh1q1": 1,
+  "colqjy7|smbh1q1": 2,
+  "1d99i4f|kaw4jv5": 1,
+  "0d0ithd|kaw4jv5": 1,
+  "1d99i4f|gwoet43": 1,
+  "0d0ithd|gwoet43": 1,
+  "gwoet43|kaw4jv5": 1,
+  "1d99i4f|ikl6rl4": 1,
+  "0d0ithd|1scno3d": 1
+ },
+ "ptn": {
+  "1scno3d|ikl6rl4": 1,
+  "2fprxws|52lhkw3": 1,
+  "colqjy7|smbh1q1": 1,
+  "gwoet43|kaw4jv5": 2,
+  "1d99i4f|ikl6rl4": 1,
+  "0d0ithd|1scno3d": 1,
+  "52lhkw3|smbh1q1": 1,
+  "2fprxws|colqjy7": 1,
+  "0d0ithd|1d99i4f": 1,
+  "52lhkw3|ikl6rl4": 1,
+  "1scno3d|2fprxws": 1,
+  "kaw4jv5|smbh1q1": 1,
+  "colqjy7|gwoet43": 1,
+  "1d99i4f|1scno3d": 1,
+  "0d0ithd|ikl6rl4": 1
+ },
+ "round": 4,
+ "comp": null,
+ "sessions": [],
+ "savedAt": 0,
+ "touchedAt": 1796995699535,
+ "club": "Albany Senior High School",
+ "s": {
+  "fmt": "doubles",
+  "courts": 3,
+  "len": 12,
+  "brk": 0,
+  "o": {
+   "newOpp": true,
+   "skill": false,
+   "sound": true,
+   "noPtn": true,
+   "rest": true,
+   "auto": false,
+   "courtWarn": true,
+   "lockScores": false
+  },
+  "style": "casual",
+  "casual": {
+   "rounds": 0,
+   "cap": 0,
+   "rest": 0,
+   "sortBy": "wait"
+  },
+  "kotc": {
+   "cap": 3,
+   "cool": 0,
+   "src": "fewest",
+   "noRematch": false
+  },
+  "tour": {
+   "seed": "random",
+   "third": true,
+   "cons": false,
+   "confirm": false
+  },
+  "league": {
+   "rounds": 1,
+   "pools": "one",
+   "finals": "off",
+   "confirm": false
+  }
+ },
+ "t": {
+  "len": 720,
+  "left": 719,
+  "run": true,
+  "end": 1796996419533
+ },
+ "sb": {
+  "a": 2,
+  "b": 1,
+  "na": "Side A",
+  "nb": "Side B",
+  "h": [
+   "a",
+   "a",
+   "b"
+  ]
+ },
+ "keys": {},
+ "theme": "dark",
+ "_brkEnd": 0,
+ "_added": 2,
+ "_short": false,
+ "_invite": false
+}

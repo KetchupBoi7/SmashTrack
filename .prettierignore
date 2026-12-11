@@ -1,0 +1,7 @@
+dist/
+playwright-report/
+test-results/
+package-lock.json
+public/*.html
+tests/fixtures/
+src/fonts/

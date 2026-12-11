@@ -1,0 +1,900 @@
+{
+ "v": "dash",
+ "players": [
+  {
+   "id": "2uwxba4",
+   "name": "Ava",
+   "status": "in",
+   "games": 2,
+   "wins": 2,
+   "losses": 0,
+   "streak": 2,
+   "best": 2,
+   "seat": 1796995723799,
+   "cool": 0
+  },
+  {
+   "id": "spd4nqk",
+   "name": "Ben",
+   "status": "in",
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "streak": 1,
+   "best": 1,
+   "seat": 1796995722103,
+   "cool": 0
+  },
+  {
+   "id": "94mbdie",
+   "name": "Chloe",
+   "status": "in",
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "streak": 1,
+   "best": 1,
+   "seat": 1796995722335,
+   "cool": 0
+  },
+  {
+   "id": "4wsg3zz",
+   "name": "Dev",
+   "status": "in",
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "streak": 1,
+   "best": 1,
+   "seat": 1796995722955,
+   "cool": 0
+  },
+  {
+   "id": "zn7wt84",
+   "name": "Ella",
+   "status": "in",
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "streak": 1,
+   "best": 1,
+   "seat": 1796995723203,
+   "cool": 0
+  },
+  {
+   "id": "ecpfkb0",
+   "name": "Finn",
+   "status": "in",
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "streak": -1,
+   "best": 0,
+   "seat": 1796995723203,
+   "cool": 0
+  },
+  {
+   "id": "v4oe0fk",
+   "name": "Grace",
+   "status": "in",
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "streak": -1,
+   "best": 0,
+   "seat": 1796995722955,
+   "cool": 0
+  },
+  {
+   "id": "1uv9g2w",
+   "name": "Hugo",
+   "status": "in",
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "streak": -1,
+   "best": 0,
+   "seat": 1796995722335,
+   "cool": 0
+  },
+  {
+   "id": "m6zme1w",
+   "name": "Ivy",
+   "status": "in",
+   "games": 2,
+   "wins": 0,
+   "losses": 2,
+   "streak": -2,
+   "best": 0,
+   "seat": 1796995723799,
+   "cool": 0
+  },
+  {
+   "id": "1s3iuhr",
+   "name": "Jack",
+   "status": "in",
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "streak": -1,
+   "best": 0,
+   "seat": 1796995721854,
+   "cool": 0
+  }
+ ],
+ "pairs": {},
+ "courts": [
+  {
+   "id": "c1",
+   "m": {
+    "t1": [
+     "2uwxba4"
+    ],
+    "t2": [
+     "m6zme1w"
+    ],
+    "st": 1796995723417,
+    "mid": "5sa6kr0",
+    "lbl": "Round 2",
+    "tags": [
+     "Round 2"
+    ],
+    "done": true,
+    "win": "a",
+    "endedAt": 1796995723799,
+    "hid": "uedqmt6"
+   }
+  },
+  {
+   "id": "c2",
+   "m": {
+    "t1": [
+     "1s3iuhr"
+    ],
+    "t2": [
+     "1uv9g2w"
+    ],
+    "st": 1796995723417,
+    "mid": "e3mxcq6",
+    "lbl": "Round 2",
+    "tags": [
+     "Round 2"
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "m": {
+    "t1": [
+     "spd4nqk"
+    ],
+    "t2": [
+     "v4oe0fk"
+    ],
+    "st": 1796995723417,
+    "mid": "v3gts5g",
+    "lbl": "Round 2",
+    "tags": [
+     "Round 2"
+    ]
+   }
+  }
+ ],
+ "hist": [
+  {
+   "id": "uedqmt6",
+   "n": 6,
+   "w": [
+    "Ava"
+   ],
+   "l": [
+    "Ivy"
+   ],
+   "wi": [
+    "2uwxba4"
+   ],
+   "li": [
+    "m6zme1w"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 2",
+   "dur": 1,
+   "ts": 1796995723799,
+   "comp": true
+  },
+  {
+   "id": "d14ww2r",
+   "n": 5,
+   "w": [
+    "Ella"
+   ],
+   "l": [
+    "Finn"
+   ],
+   "wi": [
+    "zn7wt84"
+   ],
+   "li": [
+    "ecpfkb0"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 1",
+   "dur": 1,
+   "ts": 1796995723203,
+   "comp": true
+  },
+  {
+   "id": "0rkpghn",
+   "n": 4,
+   "w": [
+    "Dev"
+   ],
+   "l": [
+    "Grace"
+   ],
+   "wi": [
+    "4wsg3zz"
+   ],
+   "li": [
+    "v4oe0fk"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 1",
+   "dur": 1,
+   "ts": 1796995722955,
+   "comp": true
+  },
+  {
+   "id": "5xgwau5",
+   "n": 3,
+   "w": [
+    "Chloe"
+   ],
+   "l": [
+    "Hugo"
+   ],
+   "wi": [
+    "94mbdie"
+   ],
+   "li": [
+    "1uv9g2w"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 1",
+   "dur": 1,
+   "ts": 1796995722335,
+   "comp": true
+  },
+  {
+   "id": "cfncgaz",
+   "n": 2,
+   "w": [
+    "Ben"
+   ],
+   "l": [
+    "Ivy"
+   ],
+   "wi": [
+    "spd4nqk"
+   ],
+   "li": [
+    "m6zme1w"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 1",
+   "dur": 1,
+   "ts": 1796995722103,
+   "comp": true
+  },
+  {
+   "id": "tm4z90h",
+   "n": 1,
+   "w": [
+    "Ava"
+   ],
+   "l": [
+    "Jack"
+   ],
+   "wi": [
+    "2uwxba4"
+   ],
+   "li": [
+    "1s3iuhr"
+   ],
+   "style": "league",
+   "fmt": "singles",
+   "lbl": "Round 1",
+   "dur": 1,
+   "ts": 1796995721854,
+   "comp": true
+  }
+ ],
+ "gn": 6,
+ "met": {
+  "1s3iuhr|2uwxba4": 1,
+  "m6zme1w|spd4nqk": 1,
+  "1uv9g2w|94mbdie": 1,
+  "4wsg3zz|v4oe0fk": 1,
+  "ecpfkb0|zn7wt84": 1,
+  "2uwxba4|m6zme1w": 1,
+  "1s3iuhr|1uv9g2w": 1,
+  "spd4nqk|v4oe0fk": 1
+ },
+ "ptn": {},
+ "round": 3,
+ "comp": {
+  "style": "league",
+  "ents": [
+   {
+    "id": "z5cdazw",
+    "name": "Ava",
+    "ids": [
+     "2uwxba4"
+    ],
+    "pool": null
+   },
+   {
+    "id": "j0kxkn8",
+    "name": "Ben",
+    "ids": [
+     "spd4nqk"
+    ],
+    "pool": null
+   },
+   {
+    "id": "ng3t931",
+    "name": "Chloe",
+    "ids": [
+     "94mbdie"
+    ],
+    "pool": null
+   },
+   {
+    "id": "xdh08x6",
+    "name": "Dev",
+    "ids": [
+     "4wsg3zz"
+    ],
+    "pool": null
+   },
+   {
+    "id": "9pcuvs3",
+    "name": "Ella",
+    "ids": [
+     "zn7wt84"
+    ],
+    "pool": null
+   },
+   {
+    "id": "9awweyd",
+    "name": "Finn",
+    "ids": [
+     "ecpfkb0"
+    ],
+    "pool": null
+   },
+   {
+    "id": "y3y11ti",
+    "name": "Grace",
+    "ids": [
+     "v4oe0fk"
+    ],
+    "pool": null
+   },
+   {
+    "id": "jnwz2vw",
+    "name": "Hugo",
+    "ids": [
+     "1uv9g2w"
+    ],
+    "pool": null
+   },
+   {
+    "id": "zm0jjln",
+    "name": "Ivy",
+    "ids": [
+     "m6zme1w"
+    ],
+    "pool": null
+   },
+   {
+    "id": "xv0yo10",
+    "name": "Jack",
+    "ids": [
+     "1s3iuhr"
+    ],
+    "pool": null
+   }
+  ],
+  "ms": [
+   {
+    "id": "wemzmq0",
+    "br": "main",
+    "rd": 1,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "xv0yo10",
+    "w": "z5cdazw",
+    "l": "xv0yo10"
+   },
+   {
+    "id": "v4s1r5z",
+    "br": "main",
+    "rd": 1,
+    "slot": 1,
+    "ea": "j0kxkn8",
+    "eb": "zm0jjln",
+    "w": "j0kxkn8",
+    "l": "zm0jjln"
+   },
+   {
+    "id": "l0venub",
+    "br": "main",
+    "rd": 1,
+    "slot": 2,
+    "ea": "ng3t931",
+    "eb": "jnwz2vw",
+    "w": "ng3t931",
+    "l": "jnwz2vw"
+   },
+   {
+    "id": "mm4a11b",
+    "br": "main",
+    "rd": 1,
+    "slot": 3,
+    "ea": "xdh08x6",
+    "eb": "y3y11ti",
+    "w": "xdh08x6",
+    "l": "y3y11ti"
+   },
+   {
+    "id": "oe6mis6",
+    "br": "main",
+    "rd": 1,
+    "slot": 4,
+    "ea": "9pcuvs3",
+    "eb": "9awweyd",
+    "w": "9pcuvs3",
+    "l": "9awweyd"
+   },
+   {
+    "id": "5sa6kr0",
+    "br": "main",
+    "rd": 2,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "zm0jjln",
+    "w": "z5cdazw",
+    "l": "zm0jjln"
+   },
+   {
+    "id": "e3mxcq6",
+    "br": "main",
+    "rd": 2,
+    "slot": 1,
+    "ea": "xv0yo10",
+    "eb": "jnwz2vw",
+    "w": null
+   },
+   {
+    "id": "v3gts5g",
+    "br": "main",
+    "rd": 2,
+    "slot": 2,
+    "ea": "j0kxkn8",
+    "eb": "y3y11ti",
+    "w": null
+   },
+   {
+    "id": "3j94sb5",
+    "br": "main",
+    "rd": 2,
+    "slot": 3,
+    "ea": "ng3t931",
+    "eb": "9awweyd",
+    "w": null
+   },
+   {
+    "id": "davly1v",
+    "br": "main",
+    "rd": 2,
+    "slot": 4,
+    "ea": "xdh08x6",
+    "eb": "9pcuvs3",
+    "w": null
+   },
+   {
+    "id": "5jcfl19",
+    "br": "main",
+    "rd": 3,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "jnwz2vw",
+    "w": null
+   },
+   {
+    "id": "6uxsiaz",
+    "br": "main",
+    "rd": 3,
+    "slot": 1,
+    "ea": "zm0jjln",
+    "eb": "y3y11ti",
+    "w": null
+   },
+   {
+    "id": "26zn0y1",
+    "br": "main",
+    "rd": 3,
+    "slot": 2,
+    "ea": "xv0yo10",
+    "eb": "9awweyd",
+    "w": null
+   },
+   {
+    "id": "4jybf4e",
+    "br": "main",
+    "rd": 3,
+    "slot": 3,
+    "ea": "j0kxkn8",
+    "eb": "9pcuvs3",
+    "w": null
+   },
+   {
+    "id": "zvqu2m9",
+    "br": "main",
+    "rd": 3,
+    "slot": 4,
+    "ea": "ng3t931",
+    "eb": "xdh08x6",
+    "w": null
+   },
+   {
+    "id": "2im0n5y",
+    "br": "main",
+    "rd": 4,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "y3y11ti",
+    "w": null
+   },
+   {
+    "id": "i60dqk9",
+    "br": "main",
+    "rd": 4,
+    "slot": 1,
+    "ea": "jnwz2vw",
+    "eb": "9awweyd",
+    "w": null
+   },
+   {
+    "id": "gxrccgs",
+    "br": "main",
+    "rd": 4,
+    "slot": 2,
+    "ea": "zm0jjln",
+    "eb": "9pcuvs3",
+    "w": null
+   },
+   {
+    "id": "7abbuhu",
+    "br": "main",
+    "rd": 4,
+    "slot": 3,
+    "ea": "xv0yo10",
+    "eb": "xdh08x6",
+    "w": null
+   },
+   {
+    "id": "yai5tkt",
+    "br": "main",
+    "rd": 4,
+    "slot": 4,
+    "ea": "j0kxkn8",
+    "eb": "ng3t931",
+    "w": null
+   },
+   {
+    "id": "kzs1ay9",
+    "br": "main",
+    "rd": 5,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "9awweyd",
+    "w": null
+   },
+   {
+    "id": "28u4272",
+    "br": "main",
+    "rd": 5,
+    "slot": 1,
+    "ea": "y3y11ti",
+    "eb": "9pcuvs3",
+    "w": null
+   },
+   {
+    "id": "6bcb7lp",
+    "br": "main",
+    "rd": 5,
+    "slot": 2,
+    "ea": "jnwz2vw",
+    "eb": "xdh08x6",
+    "w": null
+   },
+   {
+    "id": "m24dbrt",
+    "br": "main",
+    "rd": 5,
+    "slot": 3,
+    "ea": "zm0jjln",
+    "eb": "ng3t931",
+    "w": null
+   },
+   {
+    "id": "xm0kwrz",
+    "br": "main",
+    "rd": 5,
+    "slot": 4,
+    "ea": "xv0yo10",
+    "eb": "j0kxkn8",
+    "w": null
+   },
+   {
+    "id": "097hh8j",
+    "br": "main",
+    "rd": 6,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "9pcuvs3",
+    "w": null
+   },
+   {
+    "id": "2tv44qk",
+    "br": "main",
+    "rd": 6,
+    "slot": 1,
+    "ea": "9awweyd",
+    "eb": "xdh08x6",
+    "w": null
+   },
+   {
+    "id": "3srz80z",
+    "br": "main",
+    "rd": 6,
+    "slot": 2,
+    "ea": "y3y11ti",
+    "eb": "ng3t931",
+    "w": null
+   },
+   {
+    "id": "705hxxh",
+    "br": "main",
+    "rd": 6,
+    "slot": 3,
+    "ea": "jnwz2vw",
+    "eb": "j0kxkn8",
+    "w": null
+   },
+   {
+    "id": "i0y9n3k",
+    "br": "main",
+    "rd": 6,
+    "slot": 4,
+    "ea": "zm0jjln",
+    "eb": "xv0yo10",
+    "w": null
+   },
+   {
+    "id": "hk0nvx6",
+    "br": "main",
+    "rd": 7,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "xdh08x6",
+    "w": null
+   },
+   {
+    "id": "qrydlwg",
+    "br": "main",
+    "rd": 7,
+    "slot": 1,
+    "ea": "9pcuvs3",
+    "eb": "ng3t931",
+    "w": null
+   },
+   {
+    "id": "ikdnkr5",
+    "br": "main",
+    "rd": 7,
+    "slot": 2,
+    "ea": "9awweyd",
+    "eb": "j0kxkn8",
+    "w": null
+   },
+   {
+    "id": "wete0dy",
+    "br": "main",
+    "rd": 7,
+    "slot": 3,
+    "ea": "y3y11ti",
+    "eb": "xv0yo10",
+    "w": null
+   },
+   {
+    "id": "p3atp2q",
+    "br": "main",
+    "rd": 7,
+    "slot": 4,
+    "ea": "jnwz2vw",
+    "eb": "zm0jjln",
+    "w": null
+   },
+   {
+    "id": "rue7mdl",
+    "br": "main",
+    "rd": 8,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "ng3t931",
+    "w": null
+   },
+   {
+    "id": "iy1j081",
+    "br": "main",
+    "rd": 8,
+    "slot": 1,
+    "ea": "xdh08x6",
+    "eb": "j0kxkn8",
+    "w": null
+   },
+   {
+    "id": "tyogs25",
+    "br": "main",
+    "rd": 8,
+    "slot": 2,
+    "ea": "9pcuvs3",
+    "eb": "xv0yo10",
+    "w": null
+   },
+   {
+    "id": "j6r88pl",
+    "br": "main",
+    "rd": 8,
+    "slot": 3,
+    "ea": "9awweyd",
+    "eb": "zm0jjln",
+    "w": null
+   },
+   {
+    "id": "jgu3szu",
+    "br": "main",
+    "rd": 8,
+    "slot": 4,
+    "ea": "y3y11ti",
+    "eb": "jnwz2vw",
+    "w": null
+   },
+   {
+    "id": "cmosd8i",
+    "br": "main",
+    "rd": 9,
+    "slot": 0,
+    "ea": "z5cdazw",
+    "eb": "j0kxkn8",
+    "w": null
+   },
+   {
+    "id": "nulqajj",
+    "br": "main",
+    "rd": 9,
+    "slot": 1,
+    "ea": "ng3t931",
+    "eb": "xv0yo10",
+    "w": null
+   },
+   {
+    "id": "v5ll3rj",
+    "br": "main",
+    "rd": 9,
+    "slot": 2,
+    "ea": "xdh08x6",
+    "eb": "zm0jjln",
+    "w": null
+   },
+   {
+    "id": "gvvazb1",
+    "br": "main",
+    "rd": 9,
+    "slot": 3,
+    "ea": "9pcuvs3",
+    "eb": "jnwz2vw",
+    "w": null
+   },
+   {
+    "id": "ihbcell",
+    "br": "main",
+    "rd": 9,
+    "slot": 4,
+    "ea": "9awweyd",
+    "eb": "y3y11ti",
+    "w": null
+   }
+  ],
+  "adv": {},
+  "round": 2,
+  "phase": "main",
+  "champ": null,
+  "byes": {},
+  "fin": false,
+  "mainSize": 0,
+  "rounds": 9
+ },
+ "sessions": [],
+ "savedAt": 0,
+ "touchedAt": 1796995723799,
+ "club": "Albany Senior High School",
+ "s": {
+  "fmt": "singles",
+  "courts": 3,
+  "len": 12,
+  "brk": 0,
+  "o": {
+   "newOpp": true,
+   "skill": false,
+   "sound": true,
+   "noPtn": true,
+   "rest": true,
+   "auto": false,
+   "courtWarn": true,
+   "lockScores": false
+  },
+  "style": "league",
+  "casual": {
+   "rounds": 0,
+   "cap": 0,
+   "rest": 0,
+   "sortBy": "wait"
+  },
+  "kotc": {
+   "cap": 3,
+   "cool": 0,
+   "src": "fewest",
+   "noRematch": false
+  },
+  "tour": {
+   "seed": "random",
+   "third": true,
+   "cons": false,
+   "confirm": false
+  },
+  "league": {
+   "rounds": 1,
+   "pools": "one",
+   "finals": "off",
+   "confirm": false
+  }
+ },
+ "t": {
+  "len": 720,
+  "left": 720,
+  "run": false,
+  "end": 0
+ },
+ "sb": {
+  "a": 0,
+  "b": 0,
+  "na": "Side A",
+  "nb": "Side B",
+  "h": []
+ },
+ "keys": {},
+ "theme": "dark",
+ "_brkEnd": 0,
+ "_added": 3,
+ "_short": false,
+ "_invite": true
+}

@@ -8,17 +8,17 @@ Live site: https://ketchupboi7.github.io/SmashTrack/
 
 ## What is in this repository
 
-| File | What it does |
-|---|---|
-| `index.html` | The whole app in one file, with both fonts built in |
-| `sw.js` | Service worker, so the site keeps working offline after the first visit |
-| `manifest.webmanifest` | Lets people install it to a home screen or desktop |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App icons |
-| `og-image.png` | The preview picture shown when the link is shared |
-| `privacy.html` | Privacy and terms, linked from the About page |
-| `404.html` | The page GitHub Pages shows for an address that does not exist |
-| `LICENSE`, `NOTICE.md` | The licence, and the licences of the built-in fonts |
-| `.github/workflows/check.yml` | A check that runs on every push |
+| File                                                                            | What it does                                                            |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `index.html`                                                                    | The whole app in one file, with both fonts built in                     |
+| `sw.js`                                                                         | Service worker, so the site keeps working offline after the first visit |
+| `manifest.webmanifest`                                                          | Lets people install it to a home screen or desktop                      |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | App icons                                                               |
+| `og-image.png`                                                                  | The preview picture shown when the link is shared                       |
+| `privacy.html`                                                                  | Privacy and terms, linked from the About page                           |
+| `404.html`                                                                      | The page GitHub Pages shows for an address that does not exist          |
+| `LICENSE`, `NOTICE.md`                                                          | The licence, and the licences of the built-in fonts                     |
+| `.github/workflows/check.yml`                                                   | A check that runs on every push                                         |
 
 There is no build step, no server and no accounts. `index.html` also works on its own: double-click it and it opens straight off the disk.
 
