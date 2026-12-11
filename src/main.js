@@ -110,7 +110,15 @@ function draw() {
       if (!bare) patch($('top'), topView());
       patch($('nav'), bare ? '' : navView());
       const page = U.welcome ? 'welcome' : D.v;
+      const had = document.activeElement;
+      const inMain = had && had !== $('main') && $('main').contains(had);
       patch($('main'), '<div class="view view-' + page + '" data-key="' + page + '">' + (U.welcome ? welcomeView() : pages[D.v]()) + '</div>');
+      // A button that did its job and went away (Fill, when every court is now
+      // playing) must not drop keyboard focus out of the page: keep it nearby.
+      if (inMain && !had.isConnected && !U.sheet && !U.ask) {
+        const same = had.dataset.c && $('main').querySelector('[data-c="' + had.dataset.c + '"]');
+        (same || $('main')).focus({ preventScroll: true });
+      }
       dialog($('sheet'), U.sheet && sheetView(), () => (U.sheet = null));
       dialog($('ask'), U.ask && askView(), () => (U.ask = null));
     }

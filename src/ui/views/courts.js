@@ -269,7 +269,9 @@ export function courtsView() {
         courts(d) +
         competitionView(d) +
         '</div>' +
-        '<div class="action">' +
+        '<div class="action' +
+        (a.none ? ' note' : '') +
+        '">' +
         (a.none ? '<p class="quiet">' + a.none + '</p>' : btn(a.text, a.c, { cls: 'pri big', icon: a.icon })) +
         '</div>' +
         waiting(d) +

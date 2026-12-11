@@ -899,6 +899,11 @@ select.input {
 [data-theme='light'] .action .btn {
   box-shadow: 0 6px 18px rgb(18 33 43 / 0.25);
 }
+/* A note about why there is nothing to fill stays in place, so it never
+   floats over a court where it would be hard to read. */
+.action.note {
+  position: static;
+}
 .action .quiet {
   text-align: center;
 }
