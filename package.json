@@ -22,7 +22,10 @@
     "test:e2e": "playwright test",
     "lint": "eslint . && prettier --check .",
     "format": "eslint . --fix && prettier --write .",
-    "check": "npm run lint && npm test && npm run build && npm run test:e2e"
+    "check": "npm run lint && npm test && npm run build && npm run test:e2e",
+    "build:single": "vite build && node scripts/single.mjs",
+    "images": "node scripts/images.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in SmashTrack doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting this. The more exact the steps, the faster it gets fixed.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Add 9 players, 2 courts, doubles
+        2. Tap Fill the courts
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: sport
+    attributes:
+      label: Sport
+      options: [Badminton, Table tennis, Squash, Doesn't matter]
+  - type: dropdown
+    id: style
+    attributes:
+      label: Play style
+      options: [Casual, King of the Court, Tournament, League, Doesn't matter]
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone 15, Safari, installed to the home screen
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots help. You can also attach a season file, with any names you don't want to share taken out.
