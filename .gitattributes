@@ -1,0 +1,5 @@
+# Plain LF line endings in every checkout, so builds match on any system.
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.woff2 binary

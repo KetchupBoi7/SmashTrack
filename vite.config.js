@@ -18,7 +18,9 @@ function finish() {
     closeBundle() {
       const read = (f) => readFileSync(join(out, f), 'utf8');
       const assets = readdirSync(join(out, 'assets'));
-      let html = read('index.html');
+      // Browsers read CRLF as LF before hashing an inline script, so the page
+      // must too, or a Windows checkout would build a policy that blocks it.
+      let html = read('index.html').replace(/\r\n?/g, '\n');
 
       // The styles go inside the page, so the first paint waits for nothing.
       html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/assets\/([^"]+)"[^>]*>/, (_, name) => {
