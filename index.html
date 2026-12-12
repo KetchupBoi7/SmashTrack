@@ -122,10 +122,10 @@ button:not(:disabled):active{transform:scale(.975)}
 @media (hover:hover){button:not(:disabled):hover{box-shadow:0 3px 12px rgba(0,0,0,.16)}}
 button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
 input::placeholder{color:var(--mt2)}
-input:focus,select:focus{border-color:var(--tl);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--tl) 18%,transparent)}
+input:focus,select:focus{border-color:var(--acl);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acl) 22%,transparent)}
 /* Any field under 16px makes iOS Safari zoom the page in on focus. */
 @media (pointer:coarse){input,select,textarea{font-size:16px !important}}
-:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+:focus-visible{outline:2px solid var(--acl);outline-offset:2px}
 [hidden]{display:none !important}
 .skip{position:fixed;top:8px;left:8px;z-index:100000;transform:translateY(-200%);background:var(--ac);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:var(--r1)}
 .skip:focus{transform:none}
@@ -143,6 +143,20 @@ main:focus{outline:none}
 @keyframes buzzEdge{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
 @keyframes st-spin{to{transform:rotate(360deg)}}
 @keyframes st-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+/* Pages slide in from the side of the tab you came from. */
+@keyframes vInR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes vInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+/* Names slide in from their own end of the court. */
+@keyframes pnIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes pnInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:none}}
+@keyframes winFlash{0%{background:color-mix(in srgb,var(--tl) 46%,transparent)}100%{background:color-mix(in srgb,var(--tl) 11%,transparent)}}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-7deg) scale(2.1)}70%{opacity:1;transform:rotate(-7deg) scale(.94)}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
+@keyframes zpulse{0%,100%{box-shadow:var(--sh),0 0 0 0 color-mix(in srgb,var(--rd) 0%,transparent)}50%{box-shadow:var(--sh),0 0 0 7px color-mix(in srgb,var(--rd) 26%,transparent)}}
+@keyframes sdIn{from{opacity:0;transform:translateY(-22%) rotateX(70deg)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gpGlow{0%,100%{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--am) 70%,transparent)}50%{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--am) 25%,transparent)}}
+@keyframes cellHi{from{background:color-mix(in srgb,var(--acl) 26%,transparent)}to{background:transparent}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;transition:none !important}
   button:not(:disabled):active{transform:none}
@@ -171,13 +185,17 @@ main:focus{outline:none}
 @media (hover:hover){.brand:not(:disabled):hover{box-shadow:none}}
 .wm{font-family:var(--dp);font-weight:800;font-size:22px;line-height:.9;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .wm span{color:var(--acl)}
-.wsub{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);margin-top:4px;white-space:nowrap}
-.nav{display:flex;gap:4px;min-width:0}
-.nav button{display:flex;align-items:center;flex:none;white-space:nowrap;background:transparent;color:var(--mt);padding:8px 12px;border-radius:var(--r1);font-weight:600;font-size:13px;border:0;cursor:pointer;min-height:var(--tt0)}
+.wsub{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mt);margin-top:4px;white-space:nowrap}
+.nav{position:relative;display:flex;gap:4px;min-width:0}
+.nav button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;flex:none;white-space:nowrap;background:transparent;color:var(--mt);padding:8px 12px;border-radius:var(--r1);font-weight:600;font-size:14px;border:0;cursor:pointer;min-height:var(--tt0)}
+.nav button svg{width:17px;height:17px;flex:none}
 .nav button:hover{background:var(--sf2);color:var(--ink)}
-.nav button[aria-current=page]{background:var(--ac);color:#fff}
-.nav button[aria-current=page]:hover{background:var(--ac2)}
+.nav button[aria-current=page],.nav button[aria-current=page]:hover{background:transparent;color:#fff}
+/* One highlight that slides to whichever tab is open. The script places it. */
+.nind{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r1);background:var(--ac);opacity:0;pointer-events:none;transition:transform .38s var(--ez),width .38s var(--ez),opacity .2s}
+.home-bar .nind{display:none}
 @media (max-width:720px){.nav button{padding:8px 9px}}
+@media (max-width:680px){.nav{gap:2px}.nav button{padding:8px 7px}}
 .hright{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
 .hpill{border:1px solid var(--ln);border-radius:999px;background:var(--sf2);padding:0 16px;min-height:var(--tt0);display:flex;align-items:center;gap:8px;flex:none;font-size:12px;white-space:nowrap}
 .hpill .dot{width:7px;height:7px;border-radius:50%;display:block}
@@ -201,7 +219,9 @@ main{flex:1;min-width:0;padding:clamp(12px,1.8vw,20px) var(--gut) 24px;width:100
 .view>.grow{flex:1 0 auto}
 .vh{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .vh h1{font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:24px;line-height:1.15;margin:0;flex:none}
-.vh p{color:var(--mt);font-size:12px;margin:0;max-width:70ch}
+.vh p{color:var(--mt);font-size:13px;margin:0;max-width:70ch}
+.view.fr{animation-name:vInR}
+.view.fl{animation-name:vInL}
 
 /* ---------- shared pieces ---------- */
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r2);box-shadow:var(--sh);min-width:0}
@@ -213,9 +233,9 @@ main{flex:1;min-width:0;padding:clamp(12px,1.8vw,20px) var(--gut) 24px;width:100
 .ch>.btn.cpt{position:relative;min-height:32px;padding:6px 12px;font-size:13px;margin-block:-7px}
 .ch>.btn.cpt::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tt));transform:translateY(-50%)}
 .cb{padding:10px 14px}
-.eb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt)}
-.lb{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);font-weight:600}
-.note{font-size:11px;color:var(--mt2);line-height:1.45;text-wrap:pretty}
+.eb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)}
+.lb{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);font-weight:600}
+.note{font-size:12.5px;color:var(--mt2);line-height:1.45;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);border-radius:var(--r1);padding:10px 16px;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;min-height:var(--tt)}
 .btn:hover{border-color:var(--mt2)}
 .btn.s{padding:8px 12px;font-size:13px}
@@ -228,22 +248,22 @@ main{flex:1;min-width:0;padding:clamp(12px,1.8vw,20px) var(--gut) 24px;width:100
 .fld{background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r1);color:var(--ink);padding:8px 12px;font-size:13px;min-height:var(--tt);min-width:0}
 select.fld{cursor:pointer}
 .seg{display:flex;background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r1);padding:4px;gap:2px;width:100%}
-.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--mt);font-size:13px;font-weight:600;padding:8px 12px;border-radius:var(--r1);cursor:pointer;min-height:var(--tt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--mt);font-size:14px;font-weight:600;padding:8px 12px;border-radius:var(--r1);cursor:pointer;min-height:max(44px,var(--tt));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ac);color:#fff}
 .seg.dp button{font-family:var(--dp);text-transform:uppercase;letter-spacing:.04em}
 .seg.lock button{cursor:not-allowed;color:var(--mt2)}
 .seg.lock button[aria-pressed=true]{color:#fff}
 .step{display:flex;align-items:center;background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r1);overflow:hidden;width:100%}
-.step button{background:var(--sf3);border:0;font-size:18px;width:38px;min-height:var(--tt);color:var(--ink);cursor:pointer;flex:none;line-height:1}
+.step button{background:var(--sf3);border:0;font-size:20px;width:48px;min-height:max(44px,var(--tt));color:var(--ink);cursor:pointer;flex:none;line-height:1}
 .step button:hover{background:var(--ln)}
 .step b{flex:1;text-align:center;font-family:var(--dp);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .step.lock button,.step.lock b{color:var(--mt2)}
 .step.lock button{cursor:not-allowed}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;background:none;border:0;border-top:1px solid var(--ln);width:100%;text-align:left;cursor:pointer;color:inherit;min-height:var(--tt)}
 @media (hover:hover){.trow:not(:disabled):hover{box-shadow:none}}
-.trow b{font-weight:600;font-size:13px;display:block}
-.trow small{font-size:11px;color:var(--mt);margin-top:4px;display:block;line-height:1.35}
+.trow b{font-weight:600;font-size:14px;display:block}
+.trow small{font-size:12.5px;color:var(--mt);margin-top:4px;display:block;line-height:1.35}
 .tog{position:relative;width:46px;height:26px;flex:none;border-radius:999px;background:var(--sf3);border:1px solid var(--ln);transition:.18s;display:block}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--mt);transition:.18s}
 [aria-checked=true]>.tog{background:var(--ac);border-color:var(--ac)}
@@ -252,17 +272,18 @@ select.fld{cursor:pointer}
 .sw span:first-child{min-width:24px;text-align:right}
 .sw.lock{cursor:not-allowed}
 .sw.lock .tog{opacity:.55}
-.empty{text-align:center;color:var(--mt);padding:40px 20px;font-size:12px;display:grid;place-content:center}
-.empty b{font-family:var(--dp);font-weight:800;font-size:14px;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.empty{text-align:center;color:var(--mt);padding:40px 20px;font-size:14px;display:grid;place-content:center}
+.empty b{font-family:var(--dp);font-weight:800;font-size:18px;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
 .alert{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 14px;border-radius:var(--r2);background:rgba(255,194,75,.1);border:1px solid rgba(255,194,75,.32)}
 .alert .bang{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,194,75,.18);color:var(--am);font-family:var(--dp);font-weight:800;font-size:18px;line-height:1}
 .alert .at{flex:0 1 auto;min-width:0;font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:17px;line-height:1.1;color:var(--am);text-wrap:pretty}
-.alert .ab{flex:1 1 240px;min-width:0;font-size:12px;color:var(--mt);line-height:1.5;text-wrap:pretty}
+.alert .ab{flex:1 1 240px;min-width:0;font-size:13px;color:var(--mt);line-height:1.5;text-wrap:pretty}
 .alert .btn{flex:none;border-color:var(--am);background:transparent;color:var(--am);min-height:44px}
 .alert .btn:hover{background:rgba(255,194,75,.14)}
 .cnt{font-family:var(--dp);font-weight:800;font-size:13px;color:#fff;background:var(--ac);border-radius:999px;min-width:22px;height:20px;padding:0 8px;display:inline-grid;place-items:center}
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt2);text-align:center;padding:8px 12px;font-weight:600;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mt2);text-align:center;padding:8px 12px;font-weight:600;border-bottom:1px solid var(--ln);white-space:nowrap}
+.tbl td.hi{animation:cellHi 1.1s ease-out both}
 .tbl th.l{text-align:left;letter-spacing:.1em}
 .tbl td{padding:12px;border-bottom:1px solid var(--ln);font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
 .tbl tbody tr:last-child td{border-bottom:0}
@@ -279,91 +300,171 @@ select.fld{cursor:pointer}
 /* ---------- dashboard ---------- */
 .champ{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,210,74,.14),color-mix(in srgb,var(--ac) 20%,transparent));border:1px solid var(--am);border-radius:var(--r2);padding:10px 14px}
 .champ .first{font-family:var(--dp);font-weight:800;font-size:30px;color:var(--am);line-height:1}
-.champ .cl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--am);font-weight:600}
+.champ .cl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--am);font-weight:600}
 .champ .cn{font-family:var(--dp);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
 .champ .btn{margin-left:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:stretch}
 .clock{background:linear-gradient(135deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:var(--r2);padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)}
 .clock.amber{border-color:var(--am)}
-.clock.zero{border-color:var(--rd);animation:flash .9s steps(1) infinite}
+.clock.zero{border-color:var(--rd);animation:zpulse 1.6s ease-in-out infinite}
+/* The drain bar empties as the match runs: accent, then amber for the last
+   minute, red at zero. Each tick moves it one second, smoothed over that second. */
+.drain{height:6px;border-radius:999px;background:var(--sf3);overflow:hidden;flex:none}
+.drain i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--acl);transform-origin:left center;transition:transform 1s linear,background-color .4s}
+.amber .drain i{background:var(--am)}
+.zero .drain i{background:var(--rd)}
 .clock .row{display:flex;align-items:stretch;gap:12px;flex:1;min-height:0;container-type:inline-size}
 .clock .dw{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .clock .dg{font-family:var(--dp);font-weight:800;font-size:clamp(58px,29cqw,200px);line-height:.8;font-variant-numeric:tabular-nums;white-space:nowrap;padding:.06em 0}
 .clock .cbt{display:flex;flex-direction:column;gap:8px;flex:none;width:min(104px,30%);min-width:76px;justify-content:center}
-.clock .cbt .btn{padding:0 12px;font-size:13px;flex:1 1 auto}
+.clock .cbt .btn{padding:0 12px;font-size:14px;flex:1 1 auto;gap:6px}
+.clock .cbt .btn svg{width:15px;height:15px;flex:none}
 .clock .cbt .btn.p:hover{background:var(--ac2)}
 .clock .cbt .btn:not(.p):hover{background:var(--sf3);border-color:var(--ln)}
 .pulse{animation:cta-pulse 1.9s ease-in-out infinite}
 .rc .cb{display:flex;flex-direction:column;gap:8px;flex:1}
 .rc .sn{font-family:var(--dp);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
-.rc .sd{color:var(--mt);font-size:12px;margin-top:4px}
+.rc .sd{color:var(--mt);font-size:13px;margin-top:4px}
 .gen{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:var(--r1);padding:14px 16px;font-family:var(--dp);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.05em;line-height:1;cursor:pointer;width:100%;min-height:calc(var(--tt) + 12px)}
 .gen:not(:disabled):hover{background:var(--ac2);transform:translateY(-1px)}
 .gen:disabled{border-color:var(--ln);background:var(--sf3);color:var(--mt2)}
 .rc .gen{margin-top:4px}
-.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:4px}
-@media (max-width:360px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-.rgrid .btn{min-width:0}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:auto;padding-top:4px}
+.rgrid .btn{min-width:0;gap:8px}
+.rgrid .btn svg{width:17px;height:17px;flex:none}
+
+/* ---------- menus ----------
+   Less-used and risky actions live behind a "more" button. Risky items are
+   red and still ask before doing anything. */
+.mwrap{position:relative;display:flex}
+.mbtn{padding:0;width:max(44px,var(--tt));gap:0}
+.mbtn svg{width:20px;height:20px}
+.mbtn[aria-expanded=true]{border-color:var(--acl);background:var(--sf3)}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:70;min-width:240px;max-width:calc(100vw - 24px);padding:6px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r2);box-shadow:0 24px 60px -20px rgba(0,0,0,.8),var(--sh);transform-origin:top right;animation:menuIn .18s var(--ez) both;display:flex;flex-direction:column}
+.menu.up{top:auto;bottom:calc(100% + 6px);transform-origin:bottom right}
+.mi{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--ink);font-size:15px;font-weight:600;text-align:left;padding:10px 12px;min-height:46px;border-radius:var(--r1);cursor:pointer}
+.mi svg{width:19px;height:19px;flex:none;color:var(--mt)}
+.mi:hover,.mi:focus-visible{background:var(--sf2)}
+@media (hover:hover){.mi:not(:disabled):hover{box-shadow:none}}
+.mi:focus-visible{outline-offset:-2px}
+.mi.d{color:var(--rd)}
+.mi.d svg{color:var(--rd)}
+.mi.on{color:var(--tl)}
+.mi.on svg{color:var(--tl)}
+.msep{height:1px;background:var(--ln);margin:6px 4px}
+
+/* ---------- phone clock bar ----------
+   On a phone the clock shrinks to one bar that stays pinned to the top while
+   the courts scroll under it: the drain ring doubles as start and pause, then
+   Next round and a "more" menu for everything else. */
+.pbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;margin:calc(-1 * clamp(12px,1.8vw,20px)) calc(-1 * var(--gut)) 0;padding:8px var(--gut);padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.ringb{position:relative;flex:none;width:50px;height:50px;border-radius:50%;border:0;padding:0;background:var(--sf2);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ringb svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ringb .trk{fill:none;stroke:var(--sf3);stroke-width:4}
+.ringb .prg{fill:none;stroke:var(--acl);stroke-width:4;stroke-linecap:round;stroke-dasharray:119.38;transition:stroke-dashoffset 1s linear,stroke .4s}
+.amber .ringb .prg{stroke:var(--am)}
+.zero .ringb .prg{stroke:var(--rd)}
+.ringb .pi{width:18px;height:18px;position:relative}
+.ringb .pi svg{width:100%;height:100%;display:block}
+.pbar.run:not(.amber) .pt b{color:var(--acl)}
+.ringb.pulse{animation:cta-pulse 1.9s ease-in-out infinite}
+.pbar.zero .ringb{animation:zpulse 1.6s ease-in-out infinite}
+.pt{display:flex;flex-direction:column;min-width:0;flex:1}
+.pt b{font-family:var(--dp);font-weight:800;font-size:34px;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pt span{font-size:12px;color:var(--mt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.amber .pt b{color:var(--am)}
+.zero .pt b{color:var(--rd)}
+.pbar .gen{width:auto;flex:none;min-height:50px;padding:0 16px;font-size:17px}
+@media (max-width:390px){.pbar{gap:8px}.pbar .gen{padding:0 12px;font-size:15px}}
+.pbar .mbtn{width:50px;min-height:50px;border-radius:50%}
+.pbar .menu{right:0}
 .rgrid .btn.on{border-color:var(--tl);background:var(--tl);color:#04222a}
 .subbar{display:flex;align-items:center;gap:12px;border:1.5px solid var(--tl);color:var(--tl);border-radius:999px;padding:8px 8px 8px 20px;font-size:13px;font-weight:600;line-height:1.4}
 .subbar button{margin-left:auto;flex:none;border:1px solid var(--tl);background:transparent;color:var(--tl);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px;cursor:pointer;min-height:var(--tt)}
 .courts{container-type:inline-size;align-content:stretch}
-.court{background:linear-gradient(180deg,var(--sf),var(--sf2));border:1px solid var(--ln);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;animation:rise .26s var(--ez) both}
+/* Each court card is drawn as the real playing surface for the sport, seen
+   from above: the colour of the floor or table, then its lines. --d staggers
+   a new round court by court. */
+.court{--sc:#2f9e6e;--cl:color-mix(in srgb,#fff 24%,transparent);--d:0ms;background:linear-gradient(180deg,var(--sf),var(--sf2));border:1px solid var(--ln);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;animation:rise .32s var(--ez) both;animation-delay:var(--d)}
+.sp-tt .court{--sc:#2f6fd0;--cl:color-mix(in srgb,#fff 34%,transparent)}
+.sp-squash .court{--sc:#c08a52;--cl:color-mix(in srgb,#ff6464 55%,transparent)}
+html[data-theme=light] .court{--cl:color-mix(in srgb,var(--sc) 60%,transparent)}
+html[data-theme=light] .sp-squash .court{--cl:color-mix(in srgb,#c62828 55%,transparent)}
 .court.half{border-color:var(--am)}
-.ctop{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--ln);gap:8px;min-height:39px}
-.cno{font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px;color:var(--mt)}
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--ln);gap:8px;min-height:44px}
+.cno{font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:16px;color:var(--mt)}
 .cno b{color:var(--ink)}
-.cst{display:flex;align-items:center;gap:8px;flex:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
-.swapc{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--ln);background:var(--sf2);color:var(--mt);cursor:pointer;padding:0;flex:none}
-.swapc::after{content:"";position:absolute;inset:-11px}
+.cst{display:flex;align-items:center;gap:8px;flex:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cst .lv{display:inline-flex;align-items:center;gap:6px;animation:pop .45s var(--ez) both;animation-delay:calc(var(--d) + 260ms)}
+.cst .lv::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.swapc{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--ln);background:var(--sf2);color:var(--mt);cursor:pointer;padding:0;flex:none}
+/* Small to look at, full-size to tap. */
+.swapc::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.swapc::after{content:"";position:absolute;inset:-8px}
 .swapc:hover{border-color:var(--mt2);color:var(--ink)}
+.cbody,.copen{position:relative;isolation:isolate;background:color-mix(in srgb,var(--sc) 13%,transparent)}
+html[data-theme=light] .cbody,html[data-theme=light] .copen{background:color-mix(in srgb,var(--sc) 11%,#fff)}
 .cbody{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);min-height:var(--ct);align-items:stretch;flex:1}
-.side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:14px 12px;min-height:max(var(--ct),132px);height:100%;text-align:left;transition:background .13s,box-shadow .13s,opacity .3s;outline-offset:-3px}
+.lines{opacity:.62;position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);z-index:-1;pointer-events:none;overflow:visible}
+.lines *{fill:none;stroke:var(--cl);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.lines .net{stroke-width:3;stroke-dasharray:2 4}
+.lines .edge{stroke-width:3}
+.lines .wall{stroke-width:5}
+.side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 14px;min-height:max(var(--ct),132px);height:100%;text-align:left;transition:background .2s,box-shadow .13s,opacity .4s var(--ez),filter .4s;outline-offset:-3px}
 .side.b{align-items:flex-end;text-align:right}
 .side.live{cursor:pointer}
 .side.live:hover{background:color-mix(in srgb,var(--tl) 18%,transparent);box-shadow:inset 0 0 0 2px var(--tl)}
 .side.live:active{background:color-mix(in srgb,var(--tl) 32%,transparent)}
-.side .sl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt2)}
-.pn{font-family:var(--dp);font-weight:800;font-size:clamp(22px,calc((100cqw - (var(--cols) - 1) * 12px) / var(--cols) * .1),46px);line-height:1.05;overflow-wrap:anywhere;border-radius:var(--r1);padding:0 4px;margin:0 -4px}
+.side.won{background:color-mix(in srgb,var(--tl) 11%,transparent)}
+.side.won.fresh{animation:winFlash 1s var(--ez) both}
+.side.lost{opacity:.42;filter:grayscale(.5)}
+.side .sl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);font-weight:600}
+.pn{font-family:var(--dp);font-weight:800;font-size:clamp(24px,calc((100cqw - (var(--cols) - 1) * 12px) / var(--cols) * .1),46px);line-height:1.05;overflow-wrap:anywhere;border-radius:var(--r1);padding:0 4px;margin:0 -4px;animation:pnIn .5s var(--ez) both;animation-delay:calc(var(--d) + var(--j,0) * 70ms + 80ms)}
+.side.b .pn{animation-name:pnInR}
 .subon .pn{cursor:pointer}
 .subon .pn:hover{background:color-mix(in srgb,var(--tl) 22%,transparent)}
 .pn.pick,.subon .pn.pick:hover{background:var(--tl);color:#04222a}
-.tapw{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tl)}
+.tapw{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tl)}
 .tapw i{width:15px;height:15px;border-radius:50%;border:2px solid var(--tl);display:block;flex:none}
-.res{margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.waitc{font-size:14px;font-weight:600;color:var(--mt2);line-height:1.4;text-wrap:pretty}
-.divd{background:repeating-linear-gradient(180deg,var(--mt2) 0 4px,transparent 4px 9px);opacity:.5}
+/* The result is stamped onto the court: drops in when it is new, sits still after. */
+.res{align-self:flex-start;margin-top:6px;font-family:var(--dp);font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:5px 10px 4px;border:2.5px solid currentColor;border-radius:6px;transform:rotate(-7deg)}
+.side.b .res{align-self:flex-end}
+.side.won .res{color:var(--tl)}
+.side.lost .res{color:var(--mt2);border-width:1.5px;font-size:14px}
+.side.won.fresh .res{animation:stampIn .5s cubic-bezier(.2,1.3,.4,1) both .12s}
+.waitc{font-size:14px;font-weight:600;color:var(--mt);line-height:1.4;text-wrap:pretty}
+.divd{background:none}
 .cfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--ln)}
-.cfoot.brk{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}
+.cfoot.brk{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--am)}
 .cfoot.brk i{width:7px;height:7px;border-radius:50%;background:var(--am);display:block;flex:none}
-.tag{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--acl);background:color-mix(in srgb,var(--ac) 28%,transparent);border:1px solid color-mix(in srgb,color-mix(in srgb,var(--ac) 50%,var(--acl)) 40%,transparent);padding:4px 8px;border-radius:999px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--acl);background:color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--acl) 30%,transparent);padding:4px 9px;border-radius:999px}
 .copen{flex:1;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center}
-.copen b{font-family:var(--dp);font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--mt)}
-.copen span{font-size:12px;color:var(--mt2)}
+.copen b{font-family:var(--dp);font-weight:800;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--mt)}
+.copen span{font-size:13px;color:var(--mt)}
 .low{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;align-items:stretch}
 .chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
 .grp{display:inline-flex;align-items:center}
 .qc{display:flex;align-items:center;gap:8px;background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r1);padding:8px 12px;font-size:13px;color:var(--ink);min-height:var(--tt);cursor:pointer}
-.qc .pos{font-family:var(--dp);font-weight:800;color:var(--mt2);font-size:12px}
-.qc .nm{font-weight:600}
-.qc .g{font-size:11px;color:var(--mt)}
+.qc .pos{font-family:var(--dp);font-weight:800;color:var(--mt2);font-size:14px}
+.qc .nm{font-weight:600;font-size:14px}
+.qc .g{font-size:12px;color:var(--mt)}
 .qc.next{border-color:var(--am)}
 .qc.pick{background:color-mix(in srgb,var(--tl) 20%,transparent);border-color:var(--tl)}
 .qc.away{border-style:dashed;color:var(--mt2);opacity:.6}
-.qc.pa,.qc.pb{border-color:var(--tl);background:color-mix(in srgb,var(--tl) 10%,transparent);gap:6px}
+.qc.pa,.qc.pb{border-color:var(--acl);background:color-mix(in srgb,var(--ac) 14%,transparent);gap:6px}
 .qc.pa{border-radius:var(--r1) 6px 6px var(--r1);border-right-color:transparent}
 .qc.pb{border-radius:6px var(--r1) var(--r1) 6px;border-left-color:transparent}
 .unp{display:inline-grid;place-items:center;width:24px;min-height:var(--tt);margin:0 -3px;position:relative;z-index:1;background:transparent;flex:none;border:0;cursor:pointer;padding:0}
 @media (hover:hover){.unp:not(:disabled):hover{box-shadow:none}}
-.unp span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tl);color:#04222a;font-size:10px;font-weight:800}
-.qempty{width:100%;color:var(--mt);font-size:13px;text-align:center;padding:16px 8px}
+.unp span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:11px;font-weight:800}
+.qempty{width:100%;color:var(--mt);font-size:14px;text-align:center;padding:16px 8px}
 .brk-row{display:flex;gap:12px;align-items:stretch;overflow-x:auto;padding:2px 2px 8px}
 .bcol{flex:1 1 0;min-width:158px;display:flex;flex-direction:column}
-.bcol h3{font-family:var(--dp);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mt2);text-align:center;padding-bottom:8px;margin:0 0 12px;border-bottom:1px solid var(--ln);flex:none}
+.bcol h3{font-family:var(--dp);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mt2);text-align:center;padding-bottom:8px;margin:0 0 12px;border-bottom:1px solid var(--ln);flex:none}
 .bms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
 .bm{border:1px solid var(--ln);background:var(--sf2);border-radius:var(--r1);overflow:hidden}
 .bm.open{border-color:var(--acl)}
-.bm div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.bm div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:14px;font-weight:600}
 .bm div+div{border-top:1px solid var(--ln)}
 .bm span{color:var(--mt2);font-weight:600;flex:none}
 
@@ -373,30 +474,36 @@ select.fld{cursor:pointer}
 .sfr+.sfr{padding-top:10px;border-top:1px solid var(--ln)}
 .sfs{display:flex;align-items:baseline;gap:7px;flex:none}
 .sfs b{font-family:var(--dp);font-weight:800;font-size:22px;line-height:1}
-.sfs span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mt2);font-weight:600}
+.sfs span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mt2);font-weight:600}
 .sfb{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .sfb .btn,.sfr .btn{min-height:44px}
-.sfw{flex:1 1 220px;min-width:0;font-size:12px;color:var(--mt2);line-height:1.4;text-wrap:pretty}
+.sfw{flex:1 1 220px;min-width:0;font-size:13px;color:var(--mt2);line-height:1.4;text-wrap:pretty}
 @container (max-width:860px){.sfb{flex-basis:100%;margin-left:0}.sfb .btn{flex:1 1 0}}
 @container (max-width:540px){.sfb{flex-direction:column}.sfr .btn.d{flex:1 1 100%}}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
 .pill.amb{background:rgba(255,194,75,.14);color:var(--am);border:1px solid rgba(255,194,75,.4)}
 .pill.ok{background:color-mix(in srgb,var(--tl) 12%,transparent);color:var(--tl);border:1px solid color-mix(in srgb,var(--tl) 35%,transparent)}
 .ps{container-type:inline-size}
-/* Toolbars follow one order across the site: title, then search and sort on
-   the left, a gap, then adding and actions on the right. */
-.ps .ch{display:grid;grid-template-columns:auto minmax(150px,240px) auto 1fr minmax(170px,260px) auto auto;grid-template-areas:"h q s . a b t";align-items:center}
-.ps .ch>h2{grid-area:h}.ps .ch>.q{grid-area:q}.ps .ch>.so{grid-area:s}.ps .ch>.ad{grid-area:a}.ps .ch>.ab{grid-area:b}.ps .ch>.st{grid-area:t}
+/* Adding names comes first. Search and sort only appear once the list is long
+   enough to need them. */
+.ps .ch{justify-content:flex-start}
+.ps .ch .eb{margin-right:auto}
 .ps .ch .btn{white-space:nowrap}
-@container (max-width:1000px){.ps .ch{grid-template-columns:minmax(0,1fr) minmax(96px,auto);grid-template-areas:"h t" "q s" "a b"}}
-.selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf2)}
-.selbar .n{font-size:12px;color:var(--mt);margin-right:4px}
+.phone .ps .ch .btn{min-height:44px}
+.phone .brand{min-height:44px}
+.addr{display:flex;gap:8px;padding:12px 14px 0}
+.addr .fld{flex:1;min-height:50px;font-size:15px;padding:10px 14px}
+.addr .btn{min-height:50px;padding:0 24px;font-size:15px}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px 0}
+.ptools .fld[type=search]{flex:1 1 180px;max-width:320px}
+.selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;margin-top:12px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--sf2)}
+.selbar .n{font-size:13px;color:var(--mt);margin-right:4px}
 .selbar .btn{border-radius:999px;background:var(--sf);padding:8px 14px;font-size:13px}
 .selbar .btn.t{border-color:var(--tl);background:transparent;color:var(--tl)}
 .selbar .btn.d{background:transparent;margin-left:auto}
 .selbar .fld{border-radius:999px;width:150px;background:var(--sf)}
-.chint{font-size:12px;color:var(--mt);margin-bottom:12px}
-.pc{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2);cursor:grab;font-size:13px;font-weight:600;color:var(--mt2);min-height:var(--tt);border-style:dashed;user-select:none}
+.chint{font-size:13px;color:var(--mt);margin-bottom:12px;line-height:1.45}
+.pc{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2);cursor:grab;font-size:14px;font-weight:600;color:var(--mt2);min-height:max(44px,var(--tt));border-style:dashed;user-select:none}
 .pc:hover{border-color:var(--mt2)}
 .pc.in{border-style:solid;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ink)}
 .pc.sel{border-style:solid;border-color:var(--ac);background:color-mix(in srgb,var(--ac) 34%,transparent)}
@@ -404,13 +511,13 @@ select.fld{cursor:pointer}
 .pc.in .dot{background:var(--tl)}
 .pc .ck{width:16px;height:16px;border-radius:var(--r1);border:1.5px solid var(--mt2);flex:none;display:block}
 .pc.sel .ck{border-color:var(--ac);background:var(--ac)}
-.pc .g{font-size:11px;color:var(--mt);font-weight:600}
-.pc.pa,.pc.pb{border-style:solid;border-color:var(--tl);background:color-mix(in srgb,var(--tl) 10%,transparent)}
+.pc .g{font-size:12px;color:var(--mt);font-weight:600}
+.pc.pa,.pc.pb{border-style:solid;border-color:var(--acl);background:color-mix(in srgb,var(--ac) 14%,transparent)}
 .pc.pa{border-radius:999px 6px 6px 999px;border-right-color:transparent}
 .pc.pb{border-radius:6px 999px 999px 6px;border-left-color:transparent}
 .unp.lg{width:26px;margin:0 -4px}
 .unp.lg span{width:22px;height:22px;font-size:11px}
-.noply{width:100%;color:var(--mt);font-size:13px;text-align:center;padding:8px;min-height:72px;display:grid;place-items:center}
+.noply{width:100%;color:var(--mt);font-size:14px;text-align:center;padding:8px;min-height:72px;display:grid;place-items:center}
 .g8{--g:8px}.hg{--g:clamp(12px,1.4vw,16px)}
 .pc.pa.sel,.pc.pb.sel{background:color-mix(in srgb,var(--ac) 34%,transparent)}
 /* Game settings: a play style bar, then four equal panels of four rows. Every
@@ -421,10 +528,10 @@ select.fld{cursor:pointer}
 .stc{display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px solid var(--ln);background:var(--sf2);border-radius:var(--r1);padding:9px 12px;min-height:56px;cursor:pointer;text-align:left;width:100%;min-width:0}
 .stc:hover{border-color:var(--mt2)}
 .stc .n{font-family:var(--dp);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1;color:var(--mt);display:block}
-.stc .d{font-size:12px;line-height:1.3;color:var(--mt2);display:block}
+.stc .d{font-size:13px;line-height:1.3;color:var(--mt2);display:block}
 .stc[aria-pressed=true]{background:var(--ac);border-color:var(--ac)}
 .stc[aria-pressed=true] .n{color:#fff}
-.stc[aria-pressed=true] .d{color:rgba(255,255,255,.75)}
+.stc[aria-pressed=true] .d{color:rgba(255,255,255,.92)}
 .gsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
 .gp{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:var(--r1);min-width:0}
 .gp>header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;padding:10px 14px;background:var(--sf2);border-bottom:1px solid var(--ln);border-radius:var(--r1) var(--r1) 0 0}
@@ -432,10 +539,27 @@ select.fld{cursor:pointer}
 .grs{flex:1;display:grid;grid-auto-rows:1fr}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:14px;padding:10px 14px;min-height:64px}
 .gr+.gr{border-top:1px solid var(--ln)}
-.gr>div:first-child>b{display:block;font-size:13px;font-weight:600}
+.gr>div:first-child>b{display:block;font-size:14px;font-weight:600}
 .gr .note{margin-top:2px}
 .gr .sw{justify-self:end}
-.gr .seg button{min-height:calc(var(--tt) - 10px);padding:6px 8px}
+.gr .seg{padding:3px}
+.gr .seg button{min-height:44px;padding:6px 8px}
+.gr:has(.seg.w3){grid-template-columns:minmax(0,1fr) 300px}
+@container (max-width:600px){.gr:has(.seg.w3){grid-template-columns:1fr;gap:8px}}
+/* Advanced rules fold away. The height animates open and shut; hidden rows
+   can't be tabbed to while shut. */
+.foldb{display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:0 14px 14px;padding:12px 14px;border:1px dashed var(--ln);border-radius:var(--r1);background:transparent;color:var(--ink);text-align:left;cursor:pointer;min-height:56px}
+.foldb:hover{border-color:var(--mt2);background:var(--sf2)}
+@media (hover:hover){.foldb:not(:disabled):hover{box-shadow:none}}
+.foldb b{font-size:15px;font-weight:600;display:block}
+.foldb small{font-size:13px;color:var(--mt);display:block;margin-top:2px}
+.foldb svg{width:20px;height:20px;margin-left:auto;flex:none;color:var(--mt);transition:transform .3s var(--ez)}
+.foldb[aria-expanded=true] svg{transform:rotate(180deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s var(--ez)}
+.fold.open{grid-template-rows:1fr}
+.fold>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .36s}
+.fold.open>div{visibility:visible;transition:visibility 0s}
+.fold .gsg{padding-top:0}
 @container (max-width:900px){.gsg{grid-template-columns:1fr}}
 @container (max-width:620px){.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:420px){.gr:not(:has(.sw)){grid-template-columns:1fr;gap:8px}.gr:has(.sw){grid-template-columns:minmax(0,1fr) auto}}
@@ -444,7 +568,7 @@ select.fld{cursor:pointer}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .num{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--r1);background:var(--sf2);border:1px solid var(--ln);min-width:0}
 .num b{font-family:var(--dp);font-weight:800;font-size:30px;line-height:1}
-.num span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mt2);font-weight:600}
+.num span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mt2);font-weight:600}
 
 /* ---------- scoreboard ---------- */
 .sbv{display:flex;flex-direction:column;flex:1;gap:12px}
@@ -460,7 +584,15 @@ select.fld{cursor:pointer}
 .sbs .sn{position:absolute;top:clamp(10px,4cqh,28px);left:12px;right:12px;font-size:clamp(12px,4.2cqmin,22px);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);font-weight:600;text-align:center;overflow-wrap:anywhere}
 /* Height-led: about three quarters of the side, kept clear of the name and
    the Undo button, and narrowed when a score reaches three digits. */
-.sbs .sd{font-family:var(--dp);font-weight:800;font-size:max(40px,min(84cqh,calc(113.5cqh - 132px),calc(176cqw / var(--n,2))));line-height:.78;font-variant-numeric:tabular-nums;letter-spacing:-.03em;pointer-events:none;padding-top:.04em}
+.sbs .sd{font-family:var(--dp);font-weight:800;font-size:max(40px,min(84cqh,calc(113.5cqh - 132px),calc(176cqw / var(--n,2))));line-height:.78;font-variant-numeric:tabular-nums;letter-spacing:-.03em;pointer-events:none;padding-top:.04em;animation:sdIn .3s var(--ez) both;transform-origin:50% 0}
+.sbs{perspective:900px}
+/* One point from winning the game: that side glows amber. A won game turns teal. */
+.sbs.gp{animation:gpGlow 1.4s ease-in-out infinite}
+.sbs.won{box-shadow:inset 0 0 0 4px var(--tl)}
+.gpb{position:absolute;z-index:2;left:0;right:0;margin:0 auto;width:max-content;top:calc(clamp(10px,4cqh,28px) + clamp(12px,4.2cqmin,22px) * 1.2 + 10px);font-size:clamp(12px,3.4cqmin,16px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:#241800;background:var(--am);pointer-events:none;animation:pop .35s var(--ez) both}
+.sbs.won .gpb{background:var(--tl);color:#04222a}
+html[data-theme=light] .gpb{color:#fff}
+.sbrule{color:var(--mt);font-size:13px}
 .sbs.a .sd{color:var(--acl)}
 .sbs.b .sd{color:var(--tl)}
 .sbs .un{position:absolute;z-index:2;bottom:clamp(10px,3.5cqh,22px);left:0;right:0;margin:0 auto;width:max-content;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:var(--tt)}
@@ -484,8 +616,18 @@ select.fld{cursor:pointer}
 .vh .btn.d{margin-left:auto}
 .sum{background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r2);padding:12px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .sum b{font-family:var(--dp);font-weight:800;font-size:28px;line-height:1;display:block}
-.sum .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mt2);margin-top:8px}
-.sum .s{font-size:12px;color:var(--mt);margin-top:4px;line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}
+.sum .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mt2);margin-top:8px}
+.sum .s{font-size:13px;color:var(--mt);margin-top:4px;line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}
+.phone .sum{padding:10px 12px}
+.phone .sum b{font-size:24px}
+/* Nothing recorded yet: say so, and point at where results come from. */
+.empty2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:48px 24px}
+.empty2 .ei{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--acl)}
+.empty2 .ei svg{width:30px;height:30px}
+.empty2 b{font-family:var(--dp);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.empty2 p{margin:0;max-width:42ch;color:var(--mt);font-size:15px;line-height:1.5}
+.empty2 .btn{margin-top:6px}
+.vh .mwrap{margin-left:auto}
 .lbh{justify-content:flex-start}
 .card.grow>.empty{flex:1}
 .lbh .fld[type=search]{flex:1 1 150px;max-width:240px}
@@ -497,10 +639,10 @@ select.fld{cursor:pointer}
 .hctl .fld[type=search]{flex:1 1 170px;max-width:260px}
 .hc{background:var(--sf2);border:1px solid var(--ln);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ez),border-color .2s;content-visibility:auto;contain-intrinsic-size:auto 230px}
 .hc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tl) 45%,transparent)}
-.hct{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--ln);background:var(--sf);font-size:12px}
-.hct b{font-family:var(--dp);font-weight:800;font-size:14px;color:var(--mt2)}
-.hct .sty{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acl);background:color-mix(in srgb,var(--ac) 30%,transparent);border:1px solid color-mix(in srgb,color-mix(in srgb,var(--ac) 50%,var(--acl)) 40%,transparent);padding:4px 8px;border-radius:999px}
-.hct time{margin-left:auto;color:var(--mt2);font-size:12px;font-variant-numeric:tabular-nums}
+.hct{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--ln);background:var(--sf);font-size:13px}
+.hct b{font-family:var(--dp);font-weight:800;font-size:15px;color:var(--mt2)}
+.hct .sty{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acl);background:color-mix(in srgb,var(--ac) 30%,transparent);border:1px solid color-mix(in srgb,color-mix(in srgb,var(--ac) 50%,var(--acl)) 40%,transparent);padding:4px 8px;border-radius:999px}
+.hct time{margin-left:auto;color:var(--mt2);font-size:13px;font-variant-numeric:tabular-nums}
 .hcb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;flex:1}
 .hsd{padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-width:0}
 .hsd.w{background:color-mix(in srgb,var(--tl) 9%,transparent)}
@@ -510,12 +652,12 @@ select.fld{cursor:pointer}
 .av+.av{margin-left:-11px}
 .hsd .hn{font-weight:600;font-size:15px;line-height:1.25;word-break:break-word}
 .hsd.l .hn{color:var(--mt)}
-.rp{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.rp{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
 .rp.w{color:var(--tlt);background:color-mix(in srgb,var(--tl) 16%,transparent);border:1px solid color-mix(in srgb,var(--tl) 40%,transparent)}
 .rp.l{color:var(--mt2);background:var(--sf3);border:1px solid var(--ln)}
 .hvs{display:flex;align-items:center;justify-content:center;padding:0 4px;font-family:var(--dp);font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--mt2);background:repeating-linear-gradient(var(--ln),var(--ln) 4px,transparent 4px,transparent 9px) center/1px 100% no-repeat}
 .hvs span{background:var(--sf2);padding:4px 0}
-.hcf{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--ln);background:var(--sf);font-size:12px;color:var(--mt2)}
+.hcf{display:flex;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--ln);background:var(--sf);font-size:13px;color:var(--mt2)}
 .hcf span{min-width:0;line-height:1.4;text-wrap:pretty;overflow-wrap:anywhere}
 .hcf button{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto;border:1px solid var(--ln);background:var(--sf2);color:var(--mt);font-size:13px;font-weight:600;letter-spacing:.03em;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:var(--tt)}
 .hcf button:hover{border-color:var(--acl);color:var(--ink)}
@@ -525,13 +667,13 @@ select.fld{cursor:pointer}
 /* ---------- about ---------- */
 .hero{position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:var(--r2);padding:clamp(14px,2.2vw,20px);background:linear-gradient(135deg,var(--sf2),var(--sf));display:flex;align-items:center;gap:clamp(14px,2vw,22px);flex-wrap:wrap}
 .hero .ht{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:9px}
-.hero .ey{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acl);font-weight:600}
+.hero .ey{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acl);font-weight:600}
 .hero h1{font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(24px,4.2vw,31px);line-height:1;margin:0}
 .hero p{color:var(--mt);margin:0;font-size:14px;line-height:1.5;text-wrap:pretty}
 .hero{container-type:inline-size}
 .hero .ap{flex:0 1 260px;display:flex;flex-direction:column;gap:6px;align-self:center;padding-left:clamp(14px,2vw,22px);border-left:1px solid var(--ln)}
 .hero .mk{font-family:var(--dp);font-weight:800;font-size:clamp(22px,2.6vw,28px);text-transform:uppercase;letter-spacing:.02em;line-height:1}
-.hero .ap .note{font-size:12px;color:var(--mt)}
+.hero .ap .note{font-size:13px;color:var(--mt)}
 @container (max-width:700px){.hero .ap{flex-basis:100%;border-left:0;padding-left:0;border-top:1px solid var(--ln);padding-top:12px}}
 .abg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(580px,calc(50% - 8px))),1fr));gap:12px;align-items:stretch}
 .abl{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -539,19 +681,19 @@ select.fld{cursor:pointer}
 .sty-i{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:var(--r1);background:var(--sf2);border:1px solid var(--ln)}
 .sty-i .ini{width:30px;height:30px;flex:none;border-radius:var(--r1);background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;color:var(--tl);font-family:var(--dp);font-weight:800;font-size:15px}
 .sty-i h3{margin:0;font-size:14px;font-weight:600;line-height:1.2}
-.sty-i p{margin:3px 0 0;color:var(--mt);font-size:12px;line-height:1.55;text-wrap:pretty}
+.sty-i p{margin:3px 0 0;color:var(--mt);font-size:13px;line-height:1.55;text-wrap:pretty}
 /* The play styles card stretches to match the shortcuts card; its four rows
    share the extra height instead of leaving a gap at the bottom. */
 .sty .sty-list{flex:1}
 .sty .sty-i{flex:1;align-items:center}
 .dn{border:1px solid var(--ln);border-radius:var(--r1);background:var(--sf2);padding:12px 14px}
 .dn h3{margin:0;font-size:14px;font-weight:600;line-height:1.3}
-.dn p{margin:4px 0 0;font-size:12px;color:var(--mt);line-height:1.55;text-wrap:pretty}
+.dn p{margin:4px 0 0;font-size:13px;color:var(--mt);line-height:1.55;text-wrap:pretty}
 .keys .cb{display:flex;flex-direction:column;gap:10px;flex:1}
-.keys .kp{margin:0;font-size:12px;color:var(--mt2);line-height:1.55;text-wrap:pretty}
+.keys .kp{margin:0;font-size:13px;color:var(--mt2);line-height:1.55;text-wrap:pretty}
 .kmsg{font-size:12px;color:var(--rd);background:color-mix(in srgb,var(--rd) 10%,transparent);border:1px solid var(--rd);border-radius:var(--r1);padding:9px 11px;line-height:1.45}
 .kgrid{flex:1;align-content:stretch}
-.kr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:var(--r1);background:var(--sf2);border:1px solid var(--ln);font-size:13px;color:var(--mt);transition:border-color .13s}
+.kr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:var(--r1);background:var(--sf2);border:1px solid var(--ln);font-size:14px;color:var(--mt);transition:border-color .13s}
 .kr span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
 .kr button{font-family:var(--dp);font-size:13px;font-weight:600;letter-spacing:.04em;background:var(--sf3);border:1px solid var(--ln);border-bottom-width:2px;border-radius:var(--r1);padding:8px 12px;color:var(--ink);flex:none;cursor:pointer;min-height:var(--tt);min-width:52px;white-space:nowrap}
 .kr button:hover{border-color:var(--ac)}
@@ -560,19 +702,31 @@ select.fld{cursor:pointer}
 
 /* ---------- phone nav, toasts, overlays ---------- */
 .pnav{position:sticky;bottom:0;z-index:50;background:var(--sf);border-top:1px solid var(--ln);padding:8px 8px max(12px,env(safe-area-inset-bottom))}
-.pnav div{display:flex;justify-content:space-around;gap:2px}
-.pnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mt);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.01em;padding:8px 1px;border-radius:var(--r1);background:transparent;border:0;flex:1 1 0;min-width:0;min-height:48px;cursor:pointer}
-@media (max-width:360px){.pnav button{font-size:10px;letter-spacing:0}}
+.pnav .navi{position:relative;display:flex;justify-content:space-around;gap:2px}
+.pnav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mt);font-size:12px;font-weight:600;letter-spacing:.01em;padding:7px 1px 6px;border-radius:12px;background:transparent;border:0;flex:1 1 0;min-width:0;min-height:56px;cursor:pointer}
 @media (hover:hover){.pnav button:not(:disabled):hover{box-shadow:none}}
-.pnav button i{width:6px;height:6px;border-radius:50%;background:transparent;display:block;flex:none}
+.pnav button svg{width:22px;height:22px;flex:none;transition:transform .3s var(--ez)}
 .pnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pnav button[aria-current=page]{color:var(--acl)}
-.pnav button[aria-current=page] i{background:var(--acl)}
-#st-toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:350;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}
-.phone #st-toasts{bottom:92px}
-.toast{background:var(--sf3);border:1px solid var(--ln);border-radius:var(--r1);padding:10px 14px;font-size:12px;font-weight:600;box-shadow:var(--sh);animation:tIn .2s ease;color:var(--ink);text-align:center;line-height:1.45}
+@media (max-width:390px){.pnav{padding-left:3px;padding-right:3px}.pnav .navi{gap:0}.pnav button{letter-spacing:0}}
+.pnav button[aria-current=page]{color:var(--ink)}
+.pnav button[aria-current=page] svg{color:var(--acl);transform:translateY(-1px) scale(1.08)}
+.pnav .nind{border-radius:12px;background:color-mix(in srgb,var(--ac) 24%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acl) 30%,transparent)}
+/* One message at a time, low on the screen and clear of the tab bar. */
+#st-toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:350;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:min(560px,calc(100vw - 24px))}
+.phone #st-toasts{bottom:calc(84px + env(safe-area-inset-bottom))}
+.toast{display:flex;align-items:center;gap:6px 14px;background:var(--sf3);border:1px solid var(--ln);border-radius:var(--r2);padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);animation:tIn .24s var(--ez) both;color:var(--ink);text-align:left;line-height:1.4}
+.toast.out{animation:tOut .2s ease both}
+@keyframes tOut{to{opacity:0;transform:translateY(8px)}}
 .toast.ok{border-color:color-mix(in srgb,var(--tl) 50%,transparent)}
-.toast.bad{border-color:rgba(255,111,97,.5)}
+.toast.bad{border-color:color-mix(in srgb,var(--rd) 55%,transparent)}
+.toast .tk{width:8px;height:8px;border-radius:50%;flex:none;background:var(--mt2)}
+.toast.ok .tk{background:var(--tl)}
+.toast.bad .tk{background:var(--rd)}
+.toast.act{padding:6px 6px 6px 16px}
+.tact{pointer-events:auto;flex:none;border:0;background:color-mix(in srgb,var(--ac) 26%,transparent);color:var(--acl);font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:0 16px;min-height:44px;border-radius:var(--r1);cursor:pointer}
+.tact:hover{background:color-mix(in srgb,var(--ac) 40%,transparent)}
+html[data-theme=light] .toast{background:#1b2530;color:#eaf2ee;border-color:#2c3a47}
+html[data-theme=light] .tact{color:#c4b5fd}
 .buzz{position:fixed;inset:0;z-index:390;pointer-events:none;box-shadow:inset 0 0 0 10px var(--rd);animation:buzzEdge .55s steps(1,end) 6 both}
 .dlg-bg{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(5,8,12,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fIn .16s ease both}
 .dlg{animation:dIn .22s var(--ez) both;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r2);padding:24px;width:100%;max-width:390px;text-align:center;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
@@ -626,31 +780,172 @@ html[data-theme=light] .home{--h-bg:var(--bg);--h-ink:#0d1117;--h-lav:#5b2183;--
 /* Narrow phones: two even rows of three, and the taller bar scrolls away rather than staying pinned. */
 @media (max-width:560px){
   .home-bar{position:relative}
-  .home-bar .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
-  .home-bar .nav button{justify-content:center}
+  .home-bar .in{padding-bottom:4px}
+  .home-bar .nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--hgut));padding:0 var(--hgut);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent)}
+  .home-bar .nav::-webkit-scrollbar{display:none}
+  .home-bar .nav button{flex:none}
 }
 .home-main{position:relative;z-index:0;flex:1;width:100%}
 
-/* hero */
-.hhero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(var(--vh) - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,9vh,104px) var(--hgut) clamp(40px,7vh,80px)}
-.hhero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 50% 42%,var(--h-glow),transparent 70%)}
-.hwm{position:absolute;z-index:-1;left:50%;top:28%;transform:translate(-50%,-50%);font-family:var(--dp);font-weight:800;font-size:max(140px,25vw);line-height:1;letter-spacing:.01em;white-space:nowrap;color:var(--h-wm);pointer-events:none;user-select:none}
-.hey{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--h-lav);margin:0}
-.hhero h1{margin:18px 0 0;max-width:940px;font-family:var(--dp);font-weight:700;text-transform:uppercase;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:.01em;color:var(--h-ink)}
-.hlede{margin:24px auto 0;max-width:520px;font-size:18px;line-height:1.6;color:var(--h-sub);text-wrap:pretty}
-.hgo{margin-top:34px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;border:0;border-radius:999px;background:var(--h-btn);color:#fff;font-family:var(--dp);font-weight:700;font-size:21px;line-height:1;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 40px rgba(124,58,237,.5);transition:filter .18s var(--ez),box-shadow .18s var(--ez),transform .12s var(--ez)}
+/* hero: the headline and Get started beside a live miniature of the Courts
+   page, which plays the three steps on a loop. The headline's sport word and
+   the court colour change with every loop. One entrance sequence on load (the
+   floor court draws itself, the headline rises, the demo slides in); after
+   that only the demo moves, and it pauses off screen or on Pause. */
+.hhero{--hs:#3ecf8e;position:relative;isolation:isolate;overflow:hidden;min-height:calc(var(--vh) - 64px);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,7vh,80px) var(--hgut) clamp(32px,6vh,64px)}
+.hhero.sp-tt{--hs:#5b9cf8}
+.hhero.sp-squash{--hs:#e2a35f}
+html[data-theme=light] .hhero{--hs:#1f8a5b}
+html[data-theme=light] .hhero.sp-tt{--hs:#2563eb}
+html[data-theme=light] .hhero.sp-squash{--hs:#b45309}
+.hhero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 50% 46% at var(--mx,70%) var(--my,40%),var(--h-glow),transparent 70%)}
+/* A full badminton court laid out as the floor, drawn line by line. */
+.hfloor{position:absolute;z-index:-1;left:50%;bottom:-4%;width:min(1100px,130%);transform:translateX(-50%) perspective(800px) rotateX(58deg);transform-origin:50% 100%;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}
+.hfl{display:block;width:100%;height:auto;overflow:visible}
+.hfl *{fill:none;stroke:var(--hs);stroke-width:.32;stroke-dasharray:1 1;stroke-dashoffset:1;animation:hdraw 1.7s var(--ez) forwards;transition:stroke .9s}
+.hfl :nth-child(2){animation-delay:.18s}
+.hfl :nth-child(3){animation-delay:.32s}
+.hfl :nth-child(4){animation-delay:.46s}
+.hfl :nth-child(5){animation-delay:.6s}
+.hfl .net{stroke-width:.7;animation-delay:.74s}
+@keyframes hdraw{to{stroke-dashoffset:0}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vh,40px);width:100%}
+@media (min-width:960px){.hgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:56px}}
+.hcopy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hhero h1{margin:0;font-family:var(--dp);font-weight:800;text-transform:uppercase;font-size:clamp(42px,10.5vw,64px);line-height:.98;letter-spacing:.005em;color:var(--h-ink)}
+@media (min-width:960px){.hhero h1{font-size:clamp(56px,5.3vw,80px)}}
+.hl{display:block}
+.hw{display:inline-block;animation:hwUp .7s var(--ez) both;animation-delay:calc(.12s + var(--i) * 70ms)}
+/* The sport word sits on its own line, so its changing width moves nothing
+   else. Its underline is the sport's colour, the same as the demo court. */
+.hrot{display:grid;justify-items:start;overflow:hidden;padding:.04em 0 .14em;margin:-.04em 0 -.08em;animation:hwUp .7s var(--ez) both .19s}
+.hrw{grid-area:1/1;position:relative}
+.hrw::after{content:"";position:absolute;left:0;right:0;bottom:-.03em;height:.09em;border-radius:.05em;background:var(--hs);transform-origin:left center;transition:background .6s}
+.hrw.in{animation:hwIn .62s var(--ez) both}
+.hrw.in::after{animation:hwLine .6s var(--ez) both .2s}
+.hrw.out{animation:hwOut .45s var(--ez) both}
+@keyframes hwUp{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes hwIn{from{transform:translateY(108%)}to{transform:none}}
+@keyframes hwOut{to{transform:translateY(-108%)}}
+@keyframes hwLine{from{transform:scaleX(0)}to{transform:none}}
+.hlede{margin:22px 0 0;max-width:33em;font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--h-sub);text-wrap:pretty;animation:hwUp .7s var(--ez) both .45s}
+.hcta{margin-top:30px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;animation:hwUp .7s var(--ez) both .55s}
+.hno{font-size:14px;color:var(--h-mute)}
+.hgo{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;border:0;border-radius:999px;background:var(--h-btn);color:#fff;font-family:var(--dp);font-weight:700;font-size:21px;line-height:1;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 40px rgba(124,58,237,.5);transition:filter .18s var(--ez),box-shadow .18s var(--ez),transform .12s var(--ez)}
 .hgo:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 14px 46px rgba(124,58,237,.62)}
 .hgo:focus-visible{outline:2px solid var(--h-lav);outline-offset:4px}
-.hsteps{list-style:none;margin:clamp(40px,8vh,76px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 0;max-width:100%}
-.hsteps li{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:15px;color:var(--h-sub)}
-.hsteps li+li::before{content:"/";content:"/" / "";margin:0 clamp(18px,2.4vw,32px);color:var(--h-mute);opacity:.6}
-.hsteps b{font-family:var(--dp);font-weight:700;font-size:16px;letter-spacing:.04em;color:var(--h-lav)}
-/* Too narrow for one line: the steps stack, without the dividers. */
-@media (max-width:620px){
-  .hsteps{flex-direction:column;align-items:center;gap:8px}
-  .hsteps li+li::before{display:none}
-}
-@media (max-width:420px){.hhero{padding-top:24px}.hhero h1{margin-top:14px}.hgo{margin-top:28px}}
+.hstage{display:flex;flex-direction:column;gap:12px;min-width:0;animation:devIn 1s var(--ez) both .3s}
+@keyframes devIn{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+.hdev{perspective:1400px}
+
+/* the demo: the app's own surfaces, court drawings and win animations */
+.hdemo{--sc:#2f9e6e;--cl:color-mix(in srgb,#fff 26%,transparent);container-type:inline-size;position:relative;border-radius:22px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--sf),var(--bg));box-shadow:0 40px 80px -30px rgba(0,0,0,.75);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ez);color:var(--ink);font-size:13px;line-height:1.3;text-align:left;user-select:none;-webkit-user-select:none}
+@media (min-width:960px) and (hover:hover){.hdemo{--rx:4deg;--ry:-8deg}}
+.hdemo.sp-tt{--sc:#2f6fd0;--cl:color-mix(in srgb,#fff 34%,transparent)}
+.hdemo.sp-squash{--sc:#c08a52;--cl:color-mix(in srgb,#ff6464 55%,transparent)}
+html[data-theme=light] .hdemo{--cl:color-mix(in srgb,var(--sc) 60%,transparent);box-shadow:0 30px 60px -28px rgba(13,17,23,.35)}
+html[data-theme=light] .hdemo.sp-squash{--cl:color-mix(in srgb,#c62828 55%,transparent)}
+.hdemo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--gx,18%) var(--gy,0%),rgba(255,255,255,.06),transparent 65%)}
+.dm-bar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln);background:color-mix(in srgb,var(--sf2) 60%,transparent)}
+.dm-ring{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:var(--sf2);display:grid;place-items:center}
+.dm-ring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dm-ring .trk{fill:none;stroke:var(--sf3);stroke-width:3.5}
+.dm-ring .prg{fill:none;stroke:var(--acl);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:119.38;transition:stroke .4s}
+.dm-ring.amber .prg{stroke:var(--am)}
+.dm-ring.zero .prg{stroke:var(--rd)}
+.dm-ring.zero{animation:dmZero 1.4s ease-in-out infinite}
+@keyframes dmZero{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--rd) 28%,transparent)}}
+.dm-pi{width:14px;height:14px;display:grid}
+.dm-pi svg{width:100%;height:100%}
+.dm-time{display:flex;flex-direction:column;min-width:0;flex:1}
+.dm-time b{font-family:var(--dp);font-weight:800;font-size:28px;line-height:.9;font-variant-numeric:tabular-nums}
+.dm-time span{font-size:12px;color:var(--mt);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-next{flex:none;background:var(--ac);color:#fff;font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px;line-height:1;padding:11px 14px;border-radius:12px}
+.dm-next.press{animation:dmPress .5s var(--ez)}
+@keyframes dmPress{30%{transform:scale(.9);filter:brightness(1.3)}100%{transform:none}}
+.dm-courts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 12px 0}
+.dm-court{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--sf);min-width:0}
+.dm-ch{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-bottom:1px solid var(--ln);background:var(--sf2)}
+.dm-ch b{font-family:var(--dp);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.dm-st{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mt)}
+.dm-st.lv{color:var(--tl);display:inline-flex;align-items:center;gap:5px;animation:pop .45s var(--ez) both}
+.dm-st.lv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.dm-body{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:clamp(104px,26cqw,132px);background:color-mix(in srgb,var(--sc) 13%,transparent);transition:background .6s}
+html[data-theme=light] .dm-body{background:color-mix(in srgb,var(--sc) 11%,#fff)}
+.dm-body .lines{left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
+.dm-side{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:10px;min-width:0;transition:background .25s,box-shadow .2s,opacity .4s,filter .4s}
+.dm-side.b{align-items:flex-end;text-align:right}
+.dm-court.live .dm-side{cursor:pointer}
+.dm-court.live .dm-side:hover{background:color-mix(in srgb,var(--tl) 16%,transparent);box-shadow:inset 0 0 0 2px var(--tl)}
+.dm-n{max-width:100%;min-height:1.08em;font-family:var(--dp);font-weight:800;font-size:clamp(16px,4.4cqw,24px);line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:0 0;transition:opacity .3s}
+.dm-court.clr .dm-n,.dm-court.clr .dm-res{opacity:0}
+.dm-tap{display:none;align-items:center;gap:5px;margin-top:5px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tl)}
+.dm-tap::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor}
+.dm-court.live .dm-tap{display:inline-flex}
+@container (max-width:480px){.dm-court.live .dm-tap{display:none}}
+.dm-res{display:none;margin-top:6px;font-style:normal;font-family:var(--dp);font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;line-height:1;padding:4px 7px 3px;border:2px solid currentColor;border-radius:5px;transform:rotate(-7deg)}
+.dm-side.won .dm-res,.dm-side.lost .dm-res{display:block}
+.dm-side.won{background:color-mix(in srgb,var(--tl) 12%,transparent)}
+.dm-side.won .dm-res{color:var(--tl)}
+.dm-side.won.fresh{animation:winFlash 1s var(--ez) both}
+.dm-side.won.fresh .dm-res{animation:stampIn .5s cubic-bezier(.2,1.3,.4,1) both .1s}
+.dm-side.lost{opacity:.42;filter:grayscale(.5)}
+.dm-side.lost .dm-res{color:var(--mt2);border-width:1.5px;font-size:12px}
+/* The add-player box and the message share one row, as on a phone. */
+.dm-q{position:relative;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dm-in{display:flex;align-items:center;height:40px;padding:0 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);font-size:14px;white-space:nowrap;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.dm-in.on{border-color:var(--acl);box-shadow:0 0 0 3px color-mix(in srgb,var(--acl) 20%,transparent)}
+.dm-ph{color:var(--mt2)}
+.dm-in.typing .dm-ph{display:none}
+.dm-tw{min-width:0;overflow:hidden;display:flex;justify-content:flex-end}
+.dm-ty{flex:none;white-space:pre}
+.dm-caret{flex:none;width:2px;height:18px;margin-left:1px;background:var(--acl);opacity:0}
+.dm-in.on .dm-caret{opacity:1;animation:dmBlink 1s steps(1) infinite}
+@keyframes dmBlink{50%{opacity:0}}
+.dm-chips{display:flex;gap:6px;height:34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.dm-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acl) 40%,transparent);background:color-mix(in srgb,var(--ac) 22%,transparent);font-size:13px;font-weight:600}
+.dm-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tl)}
+.dm-chip.new{animation:pop .4s var(--ez) both}
+.dm-toast{position:absolute;left:12px;right:12px;top:12px;height:40px;display:flex;align-items:center;gap:10px;padding:0 5px 0 14px;border-radius:10px;background:var(--sf3);border:1px solid color-mix(in srgb,var(--tl) 45%,transparent);box-shadow:0 14px 28px -12px rgba(0,0,0,.6);font-size:13px;font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.dm-toast.show{opacity:1;visibility:visible;transition:opacity .2s;animation:dmTIn .32s var(--ez) both}
+@keyframes dmTIn{from{transform:translateY(8px)}to{transform:none}}
+.dm-toast .tk{width:7px;height:7px;flex:none;border-radius:50%;background:var(--tl)}
+.dm-tm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dm-undo{display:none;flex:none;padding:8px 10px;border-radius:7px;background:color-mix(in srgb,var(--ac) 26%,transparent);color:var(--acl);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.dm-toast.act .dm-undo{display:block}
+/* A fingertip shows where the demo taps. */
+.dm-finger{position:absolute;left:0;top:0;z-index:5;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transform:translate(var(--fx,50%),var(--fy,50%));transition:transform .55s var(--ez),opacity .25s;pointer-events:none}
+.dm-finger.vis{opacity:1}
+.dm-finger.tap{animation:dmTap .45s var(--ez)}
+.dm-finger::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0}
+.dm-finger.tap::after{animation:dmRip .6s var(--ez)}
+html[data-theme=light] .dm-finger{background:rgba(13,17,23,.16);border-color:rgba(13,17,23,.7)}
+html[data-theme=light] .dm-finger::after{border-color:rgba(13,17,23,.7)}
+@keyframes dmTap{40%{scale:.78}}
+@keyframes dmRip{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.hcap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.hcap p{margin:0;font-size:14px;line-height:1.45;color:var(--h-sub)}
+.dm-pause{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--h-line);background:transparent;color:var(--h-ink);font-size:14px;font-weight:600;cursor:pointer}
+.dm-pause:hover{background:color-mix(in srgb,var(--h-ink) 7%,transparent)}
+.dm-pause svg{width:14px;height:14px;flex:none}
+.dm-pause:focus-visible{outline:2px solid var(--h-lav);outline-offset:2px}
+/* The three steps double as the demo's chapters: the one playing is lit and
+   its bar fills; tap one to jump there. */
+.hsteps2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.hsteps2{grid-template-columns:1fr;gap:8px}}
+.hs{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 14px 17px;border-radius:16px;border:1px solid var(--h-line);transition:background .35s,border-color .35s}
+.hs:hover{border-color:color-mix(in srgb,var(--h-lav) 35%,transparent)}
+.hs.on{background:var(--h-card);border-color:color-mix(in srgb,var(--h-lav) 50%,transparent)}
+.hsn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--dp);font-weight:800;font-size:15px;color:var(--h-lav);border:1.5px solid color-mix(in srgb,var(--h-lav) 55%,transparent);transition:background .35s,color .35s}
+.hs.on .hsn{background:var(--h-lav);color:var(--h-bg)}
+.hs strong{display:block;font-size:15px;font-weight:600;line-height:1.3;color:var(--h-ink)}
+.hs p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--h-sub);text-wrap:pretty}
+.hsbar{position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:3px;background:var(--h-line);overflow:hidden}
+.hsbar i{display:block;height:100%;background:var(--h-lav);transform-origin:left center;transform:scaleX(0)}
+.hsb{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.hsb:focus-visible{outline:2px solid var(--h-lav);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dm-pause,.hsbar{display:none}}
+.hhero .hfoot{margin:clamp(36px,7vh,72px) 0 0;align-items:flex-start;max-width:none}
 .hfoot{margin:clamp(48px,10vh,96px) 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:900px}
 .hfoot span{font-size:13px;line-height:1.55;color:var(--h-mute);text-wrap:pretty}
 
@@ -743,12 +1038,40 @@ const ST = {
   league:{n:'League', d:'round robin'}
 };
 const COMP = ['tour','league'];
-const VIEWS = [['dash','Dashboard','Courts','C'],['sess','Session','Session','S'],['stats','Stats','Stats','%'],['hist','History','History','H'],['score','Scoreboard','Score','#'],['about','About','About','?']];
+// One name per page, used the same way in the tabs, titles and shortcuts.
+const VIEWS = [['dash','Courts'],['sess','Session'],['stats','Stats'],['hist','History'],['score','Scoreboard'],['about','About']];
+// About sits in Settings on a phone, so five tabs fit with readable labels.
+const PHONE_VIEWS = ['dash','sess','stats','hist','score'];
+const SPORTS = {
+  badminton:{n:'Badminton', to:21, cap:30, rule:'First to 21, win by 2, capped at 30'},
+  tt:{n:'Table tennis', to:11, cap:0, rule:'First to 11, win by 2'},
+  squash:{n:'Squash', to:11, cap:0, rule:'First to 11, win by 2'}
+};
+const svg = (p, fill) => '<svg viewBox="0 0 24 24" fill="' + (fill ? 'currentColor' : 'none') + '" stroke="' + (fill ? 'none' : 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+const IC = {
+  dash:svg('<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M12 5v14M2.5 12H7M17 12h4.5M7 5v14M17 5v14"/>'),
+  sess:svg('<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M18 14.2c1.9.8 3 2.7 3 5.3"/>'),
+  stats:svg('<path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/>'),
+  hist:svg('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/>'),
+  score:svg('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14M6.5 10.5 8 9.5v5"/><rect x="14.8" y="9.5" width="3" height="5" rx="1.4"/>'),
+  about:svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>'),
+  more:svg('<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/>', true),
+  play:svg('<path d="M8 5.2v13.6L18.8 12z"/>', true),
+  pause:svg('<rect x="6.2" y="5" width="4.2" height="14" rx="1.1"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.1"/>', true),
+  undo:svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
+  trash:svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  reset:svg('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>'),
+  plus:svg('<path d="M12 5v14M5 12h14"/>'),
+  minus:svg('<path d="M5 12h14"/>'),
+  sub:svg('<path d="M17 3l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'),
+  fix:svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  chev:svg('<path d="m6 9 6 6 6-6"/>')
+};
 // Every rebindable action: [id, what it does, default key token].
 // Ids are stored in the season file, so never renumber or reuse one.
 const KEYS = [
   ['timer','Start or pause clock','space'],
-  ['round','Generate next round','g'],
+  ['round','Next round','g'],
   ['pta','Point to side A','a'],
   ['ptb','Point to side B','b'],
   ['undo','Undo last point','z'],
@@ -765,6 +1088,14 @@ const KEYS = [
 ];
 const KTOK = /^([a-z0-9]|space|escape|enter)$/;
 const ACCENTS = ['#4A0D67','#1e3a8a','#0f5132','#7c2d12'];
+// The saved choice is still the brand colour, but buttons and highlights use a
+// brighter partner of it. Every "ac" keeps white text at 4.5:1 or better.
+const ACC = {
+  '#4a0d67':{ac:'#7c3aed', ac2:'#6d28d9', acl:'#c4b5fd', acL:'#5b21b6'},
+  '#1e3a8a':{ac:'#2563eb', ac2:'#1d4ed8', acl:'#93c5fd', acL:'#1e40af'},
+  '#0f5132':{ac:'#15803d', ac2:'#166534', acl:'#86efac', acL:'#166534'},
+  '#7c2d12':{ac:'#c2410c', ac2:'#9a3412', acl:'#fdba74', acL:'#9a3412'}
+};
 const HEX = /^#[0-9a-f]{6}$/i;
 
 let D = null;      // persisted session data (the season file)
@@ -787,7 +1118,7 @@ function fresh(){
     v:'dash', players:[], pairs:{}, courts:[{id:'c1',m:null},{id:'c2',m:null},{id:'c3',m:null}],
     hist:[], gn:0, met:{}, ptn:{}, round:0, comp:null,
     sessions:[], savedAt:0, touchedAt:0, club:'Albany Senior High School',
-    s:{ fmt:'doubles', courts:3, len:12, brk:0,
+    s:{ sport:'badminton', fmt:'doubles', courts:3, len:12, brk:0,
         o:{newOpp:true,skill:false,sound:true,noPtn:true,rest:true,auto:false,courtWarn:true,lockScores:false},
         style:'casual',
         casual:{rounds:0,cap:0,rest:0,sortBy:'wait'},
@@ -856,6 +1187,7 @@ function sanitize(raw){
   }
   const s = d.s;
   if(!ST[s.style]) s.style = 'casual';
+  s.sport = pick1(s.sport, Object.keys(SPORTS), 'badminton');
   s.fmt = s.fmt === 'singles' ? 'singles' : 'doubles';
   s.courts = Math.max(1, Math.min(12, +s.courts || d.courts.length));
   s.len = clamp(Math.round(num(s.len, 12)), 1, 60);
@@ -928,6 +1260,12 @@ function set(fn, msg, kind, local){
   fn(d);
   // Navigation and the download itself must not mark the season file stale.
   if(!local && d.savedAt === sv) d.touchedAt = Date.now();
+  // Any other change makes the last Undo out of date. Clock buttons are the
+  // exception: they carry the Undo forward (see keepUndo).
+  if(U && U.undo){
+    if(U.undo.at === D && (local || U.keepUndo)) U.undo.at = d;
+    else if(!local) U.undo = null;
+  }
   D = d;
   save(d);
   render();
@@ -1456,10 +1794,13 @@ function win(cid, side){
   else go();
 }
 function win_(cid, side){
+  const snap = clone(D);
+  let msg = '';
   set(d => {
     const c = d.courts.find(x => x.id === cid); if(!c || !c.m || c.m.done) return;
     const m = c.m, W = side === 'a' ? m.t1 : m.t2, L = side === 'a' ? m.t2 : m.t1;
     if(!W.length || !L.length) return;
+    msg = 'Court ' + (d.courts.indexOf(c) + 1) + ': ' + tname(d, W) + ' won';
     const dur = Math.max(1, Math.round((Date.now() - (m.st || Date.now()))/1000));
     d.players.forEach(p => { if(p.cool > 0) p.cool--; });
     W.forEach(id => { const p = Pl(d,id); if(p){ p.games++; p.wins++; p.streak = p.streak > 0 ? p.streak+1 : 1; p.best = Math.max(p.best||0, p.streak); } });
@@ -1482,7 +1823,47 @@ function win_(cid, side){
       W.forEach(id => { const p = Pl(d,id); if(p) p.seat = Date.now(); });
       finish();
     }
-  }, 'Result saved · tap Undo in History to fix');
+  });
+  if(!msg) return;
+  U.undo = {snap, at:D, what:'last result', done:'Result taken back'};
+  // A short buzz in the hand confirms the tap on Android. iPhones ignore it.
+  try{ if(navigator.vibrate) navigator.vibrate(35); }catch(e){}
+  toast(msg, 'ok', {act:'undo'});
+}
+
+/* ---------- undo ----------
+   The last result, or the last risky clear-out, can be taken back from its
+   message or a "more" menu until anything else changes. The snapshot is the
+   whole session as it was; the clock and the open page stay as they are now. */
+function backup(){ try{ localStorage.setItem(K + '.bak', JSON.stringify(D)); }catch(e){} }
+function risky(what, done, msg, fn){
+  backup();
+  const snap = clone(D);
+  set(fn);
+  U.undo = {snap, at:D, what, done};
+  toast(msg, 'ok', {act:'undo'});
+}
+function doUndo(){
+  const u = U.undo;
+  if(!u) return;
+  U.undo = null;
+  if(u.at !== D){
+    toast('Something changed since, so that can’t be undone. Use Swap winner in History to fix a result.', 'bad');
+    render();
+    return;
+  }
+  const d = u.snap;
+  d.t = D.t; d.v = D.v; d.theme = D.theme; d.touchedAt = Date.now();
+  D = d; save(d); render();
+  toast(u.done, 'ok');
+}
+// Clock buttons don't cancel a pending Undo: pausing the clock right after
+// recording a result shouldn't lose the chance to take it back.
+function clockSet(fn){
+  const u = U.undo, ok = !!(u && u.at === D);
+  U.keepUndo = true;
+  try{ set(fn); } finally { U.keepUndo = false; }
+  if(ok) u.at = D;
 }
 // Same correction as History's Swap winner, triggered from a finished court
 // card instead; competition matches stay locked to the bracket either way.
@@ -1568,13 +1949,17 @@ function addPlayer(){
     : (add.length ? 'The roster is full at 400 players' : (skipped === 1 ? 'That name is already on the roster' : 'Those names are already on the roster'));
   set(d => fits.forEach(n => {
     d.players.push({id:uid(), name:n, status:'in', games:0, wins:0, losses:0, streak:0, best:0, seat:Date.now(), cool:0});
-  }), msg, fits.length ? 'ok' : 'bad');
+  }));
+  // Names added one after another share one message that keeps count.
+  toast(msg, fits.length ? 'ok' : 'bad', fits.length && !skipped ? {key:'add', n:fits.length, fmt:n => plural(n, ' player added', ' players added')} : null);
 }
 function togglePlayer(id){
   set(d => { const p = Pl(d,id); if(p) p.status = p.status === 'in' ? 'away' : 'in'; });
 }
 function removePlayers(ids){
   let wo = 0;
+  backup();
+  const snap = clone(D);
   set(d => {
     ids.forEach(id => {
       d.players = d.players.filter(p => p.id !== id);
@@ -1582,7 +1967,9 @@ function removePlayers(ids){
       d.courts.forEach(c => { if(c.m){ c.m.t1 = c.m.t1.filter(x => x !== id); c.m.t2 = (c.m.t2||[]).filter(x => x !== id); if(!c.m.t1.length) c.m = null; } });
     });
     if(d.comp) wo = purgeComp(d, ids);
-  }, ids.length + (ids.length === 1 ? ' player removed' : ' players removed'));
+  });
+  U.undo = {snap, at:D, what:'removal', done:plural(ids.length, ' player', ' players') + ' put back'};
+  toast(plural(ids.length, ' player removed', ' players removed'), 'ok', {act:'undo'});
   setU({sel:[]});
   if(wo) setTimeout(() => toast(wo + (wo === 1 ? ' match given as a walkover' : ' matches given as walkovers'), 'ok'), 60);
 }
@@ -1645,7 +2032,7 @@ function pickStyle(k){
 }
 function timerToggle(){
   unlockAudio();
-  set(d => {
+  clockSet(d => {
     d._invite = false;
     if(d.t.run){ d.t.run = false; d.t.left = Math.max(0, Math.round((d.t.end - Date.now())/1000)); }
     else { if(d.t.left <= 0) d.t.left = d.t.len; d.t.run = true; d.t.end = Date.now() + d.t.left*1000; }
@@ -1656,7 +2043,8 @@ function clearCourts(){
   ask(comp ? 'Reset competition?' : 'Clear all courts?',
     comp ? 'All matches, standings and the draw for this competition are deleted. Player stats and history are kept.' : 'Every court is emptied and those players go back to the queue. No results are recorded.',
     comp ? 'Reset' : 'Clear',
-    () => set(d => { d.courts.forEach(c => { c.m = null; }); if(comp){ d.comp = null; d.round = 0; } }, comp ? 'Competition reset' : 'Courts cleared'));
+    () => risky(comp ? 'competition reset' : 'clear courts', comp ? 'Competition put back' : 'Courts put back', comp ? 'Competition reset' : 'Courts cleared',
+      d => { d.courts.forEach(c => { c.m = null; }); if(comp){ d.comp = null; d.round = 0; } }));
 }
 
 /* ---------- scoreboard ---------- */
@@ -1689,11 +2077,29 @@ function zoomVals(){
 function brand(sub){
   return '<div class="wm">SMASH<span>TRACK</span></div>' + (sub ? '<div class="wsub">Tournament Coordinator</div>' : '');
 }
+// The highlight behind the open tab is one element the script slides along;
+// it keeps its own position between redraws (data-ostyle).
 function navBtns(land){
-  const short = U.w < 1000;
-  return VIEWS.map(([k,label,sh]) => '<button type="button" data-c="' + (land ? 'land' : 'go') + '" data-a="' + k + '"'
-    + (!land && D.v === k ? ' aria-current="page"' : '') + '>' + (short ? sh : label) + '</button>').join('');
+  const ico = !land && U.w >= 1260;
+  return (land ? '' : '<span class="nind" data-ostyle aria-hidden="true"></span>')
+    + VIEWS.map(([k,label]) => '<button type="button" data-c="' + (land ? 'land' : 'go') + '" data-a="' + k + '"'
+    + (!land && D.v === k ? ' aria-current="page"' : '') + '>' + (ico ? IC[k] : '') + '<span>' + label + '</span></button>').join('');
 }
+// A "more" button and the menu it opens. Items: {c, a, label, ico, danger, on}
+// or 'sep'; falsy items are skipped.
+function menu(id, label, items, up){
+  const open = U.menu === id;
+  return '<div class="mwrap">'
+    + '<button type="button" class="btn mbtn" data-c="menu" data-a="' + id + '" aria-haspopup="menu" aria-expanded="' + open + '"'
+    + (open ? ' aria-controls="st-menu"' : '') + ' aria-label="' + label + '" title="' + label + '">' + IC.more + '</button>'
+    + (open ? '<div class="menu' + (up ? ' up' : '') + '" role="menu" id="st-menu" aria-label="' + label + '">'
+      + items.filter(Boolean).map(i => i === 'sep' ? '<div class="msep" role="separator"></div>'
+        : '<button type="button" role="menuitem" class="mi' + (i.danger ? ' d' : '') + (i.on ? ' on' : '') + '" data-c="' + i.c + '"'
+          + (i.a ? ' data-a="' + i.a + '"' : '') + '>' + (i.ico || '') + '<span>' + i.label + '</span></button>').join('')
+      + '</div>' : '')
+    + '</div>';
+}
+function undoItem(){ return U.undo ? {c:'undo', label:'Undo ' + U.undo.what, ico:IC.undo} : null; }
 function gearBtn(iconOnly){
   return '<button type="button" class="gear' + (iconOnly ? ' ico' : '') + '" data-c="setTog" aria-haspopup="dialog" aria-expanded="' + !!U.settings + '"'
     + (iconOnly ? ' aria-label="Settings" title="Settings"' : '') + '>' + GEAR + (iconOnly ? '' : '<span>Settings</span>') + '</button>';
@@ -1716,7 +2122,7 @@ function vSettings(){
   if(!U.settings) return '';
   const sw = '<div class="sws">' + ACCENTS.map(c => '<button type="button" class="swb" data-c="pref" data-a="accent" data-v="' + c + '"'
     + ' aria-pressed="' + (P.accent.toLowerCase() === c.toLowerCase()) + '" aria-label="' + ACCENT_NAMES[c.toLowerCase()] + '" title="' + ACCENT_NAMES[c.toLowerCase()] + '">'
-    + '<span style="background:' + c + '"></span></button>').join('') + '</div>';
+    + '<span style="background:' + ACC[c.toLowerCase()].ac + '"></span></button>').join('') + '</div>';
   const light = D.theme === 'light';
   return '<div class="setpop" id="st-set" role="dialog" aria-label="Settings">'
     + '<div class="ch"><h2>Settings</h2><span class="eb">Saved automatically</span></div>'
@@ -1731,7 +2137,7 @@ function vSettings(){
     + (('wakeLock' in navigator) ? '<div class="sp-s"><div class="lb">Screen</div>'
       + togRow('pref', 'awake', P.awake, 'Keep the screen on', 'Stops this screen going to sleep while SmashTrack is open') + '</div>' : '')
     + '<div class="sp-s"><div class="sp-f">'
-    + '<button type="button" class="btn" data-c="setGo" data-a="about">Keyboard shortcuts</button>'
+    + '<button type="button" class="btn" data-c="setGo" data-a="about">' + (U.kbd ? 'About and shortcuts' : 'About SmashTrack') + '</button>'
     + '<button type="button" class="btn" data-c="setHome">Home screen</button></div></div>'
     + '</div>';
 }
@@ -1747,89 +2153,147 @@ function vTop(ui){
   }
   return err + '<header class="hdr"' + (ui.zoom ? ' style="zoom:' + ui.zoom + '"' : '') + '>'
     + home + brand(U.w >= 1040) + '</button>'
-    + '<nav class="nav" aria-label="Sections">' + navBtns(false) + '</nav>'
+    + '<nav class="nav navi" aria-label="Sections">' + navBtns(false) + '</nav>'
     + '<div class="hright">' + (U.w >= 1120 ? inPill() : '') + gearBtn(U.w < 1000) + '</div>'
     + pop + '</header>';
 }
 function vPhoneNav(){
-  return '<div>' + VIEWS.map(([k,,sh]) => '<button type="button" data-c="go" data-a="' + k + '"' + (D.v === k ? ' aria-current="page"' : '') + '>'
-    + '<i></i><span>' + sh + '</span></button>').join('') + '</div>';
+  return '<div class="navi"><span class="nind" data-ostyle aria-hidden="true"></span>'
+    + PHONE_VIEWS.map(k => '<button type="button" data-c="go" data-a="' + k + '"' + (D.v === k ? ' aria-current="page"' : '') + '>'
+    + IC[k] + '<span>' + VIEWS.find(v => v[0] === k)[1] + '</span></button>').join('') + '</div>';
 }
 
 /* ---------- dashboard ---------- */
 function roundNo(d){ return d.comp ? ('Round ' + d.comp.round + ' of ' + (d.comp.rounds || '?')) : (d.round ? 'Round ' + d.round : 'Not started'); }
-function vClock(){
+// Clock state shared by the big desktop clock and the phone's pinned bar.
+// Amber covers the last minute, running or paused; red is time up.
+function clockInfo(){
   const t = D.t, zero = t.left === 0;
-  const lbl = t.run ? 'Running' : (zero ? 'Time' : 'Paused');
-  const col = zero ? 'var(--rd)' : (t.run ? 'var(--acl)' : 'var(--ink)');
-  const cls = zero ? ' zero' : (t.run && t.left <= 60 ? ' amber' : '');
-  const pulse = D._invite && !t.run;
-  return '<div class="clock' + cls + '" id="st-clock">'
-    + '<div class="eb">Match clock · ' + lbl + '</div>'
+  return {
+    t, zero,
+    lbl:t.run ? 'Running' : (zero ? 'Time' : 'Paused'),
+    cls:zero ? ' zero' : (t.left <= 60 && t.left < t.len ? ' amber' : '') + (t.run ? ' run' : ''),
+    frac:t.len ? clamp(t.left / t.len, 0, 1) : 0,
+    pulse:!!(D._invite && !t.run)
+  };
+}
+function genBtn(){
+  const d = D, n = per(d), enough = d.players.filter(p => p.status === 'in').length >= n;
+  const label = isComp(d) && !d.comp ? 'Start ' + ST[d.s.style].n : 'Next round';
+  return '<button type="button" class="gen" data-c="gen"' + (enough ? '' : ' disabled title="Add at least ' + n + ' players on the Session tab first"') + '>' + label + '</button>';
+}
+const RING = 119.38;   // circumference of the phone clock ring (r = 19)
+function vClock(){
+  const k = clockInfo(), t = k.t;
+  if(U.w < 620){
+    const d = D, comp = isComp(d);
+    return '<div class="pbar' + k.cls + '" id="st-clock">'
+      + '<button type="button" class="ringb' + (k.pulse ? ' pulse' : '') + '" data-c="tPlay" aria-label="' + (t.run ? 'Pause the clock' : 'Start the clock') + '">'
+      + '<svg class="r" viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"></circle>'
+      + '<circle class="prg" cx="22" cy="22" r="19" style="stroke-dashoffset:' + (RING * (1 - k.frac)).toFixed(2) + '"></circle></svg>'
+      + '<span class="pi">' + (t.run ? IC.pause : IC.play) + '</span></button>'
+      + '<div class="pt"><b>' + ms(t.left) + '</b><span>' + k.lbl + ' · ' + roundNo(d) + '</span></div>'
+      + genBtn()
+      + menu('bar', 'More clock and round actions', [
+        {c:'tReset', label:'Reset the clock', ico:IC.reset},
+        {c:'tPlus', label:'Add a minute', ico:IC.plus},
+        {c:'tMinus', label:'Take off a minute', ico:IC.minus},
+        'sep',
+        {c:'subTog', label:d.swap ? 'Stop subbing players' : 'Sub players', ico:IC.sub, on:!!d.swap},
+        {c:'go', a:'score', label:'Open the scoreboard', ico:IC.score},
+        undoItem() || {c:'go', a:'hist', label:'Fix a result in History', ico:IC.fix},
+        'sep',
+        {c:'clear', label:comp ? 'Reset competition…' : 'Clear all courts…', ico:IC.trash, danger:true}
+      ])
+      + '</div>';
+  }
+  const col = k.zero ? 'var(--rd)' : (k.cls.indexOf('amber') >= 0 ? 'var(--am)' : (t.run ? 'var(--acl)' : 'var(--ink)'));
+  return '<div class="clock' + k.cls + '" id="st-clock">'
+    + '<div class="eb">Match clock · ' + k.lbl + '</div>'
     + '<div class="row"><div class="dw"><div class="dg" style="color:' + col + '">' + ms(t.left) + '</div></div>'
     + '<div class="cbt">'
-    + '<button type="button" class="btn p' + (pulse ? ' pulse' : '') + '" data-c="tPlay">' + (t.run ? 'Pause' : 'Start') + '</button>'
+    + '<button type="button" class="btn p' + (k.pulse ? ' pulse' : '') + '" data-c="tPlay">' + (t.run ? IC.pause + 'Pause' : IC.play + 'Start') + '</button>'
     + '<button type="button" class="btn" data-c="tReset">Reset</button>'
-    + '<button type="button" class="btn" data-c="tPlus">+1m</button>'
-    + '<button type="button" class="btn" data-c="tMinus">−1m</button>'
-    + '</div></div></div>';
+    + '<button type="button" class="btn" data-c="tPlus" aria-label="Add a minute">+1 min</button>'
+    + '<button type="button" class="btn" data-c="tMinus" aria-label="Take off a minute">−1 min</button>'
+    + '</div></div>'
+    + '<div class="drain" aria-hidden="true"><i style="transform:scaleX(' + k.frac.toFixed(4) + ')"></i></div></div>';
 }
 function vRound(){
   const d = D, s = d.s, st = s.style, comp = isComp(d);
-  const n = per(d), enough = d.players.filter(p => p.status === 'in').length >= n;
-  const genLabel = comp && !d.comp ? 'Start ' + ST[st].n : 'Generate next round';
   return '<div class="card col rc">'
     + '<div class="ch"><h2>Round control</h2><span class="eb">' + roundNo(d) + '</span></div>'
     + '<div class="cb">'
-    + '<div><div class="sn">' + ST[st].n + '</div><div class="sd">' + (s.fmt === 'doubles' ? 'Doubles' : 'Singles') + ' · '
+    + '<div><div class="sn">' + ST[st].n + '</div><div class="sd">' + SPORTS[s.sport].n + ' · ' + (s.fmt === 'doubles' ? 'Doubles' : 'Singles') + ' · '
     + plural(d.courts.length, ' court', ' courts') + ' · ' + ST[st].d + '</div></div>'
-    + '<button type="button" class="gen" data-c="gen"' + (enough ? '' : ' disabled title="Add at least ' + n + ' players on the Session tab first"') + '>' + genLabel + '</button>'
+    + genBtn()
     + '<div class="rgrid">'
-    + '<button type="button" class="btn' + (d.swap ? ' on' : '') + '" data-c="subTog" aria-pressed="' + !!d.swap + '">' + (d.swap ? 'Sub mode: on' : 'Sub players') + '</button>'
-    + '<button type="button" class="btn" data-c="go" data-a="score">Open scoreboard</button>'
-    + '<button type="button" class="btn" data-c="go" data-a="hist">Undo a result</button>'
-    + '<button type="button" class="btn d" data-c="clear">' + (comp ? 'Reset competition' : 'Clear all courts') + '</button>'
+    + '<button type="button" class="btn' + (d.swap ? ' on' : '') + '" data-c="subTog" aria-pressed="' + !!d.swap + '">' + IC.sub + (d.swap ? 'Subbing on' : 'Sub players') + '</button>'
+    + '<button type="button" class="btn" data-c="go" data-a="score">' + IC.score + 'Scoreboard</button>'
+    + menu('round', 'More round actions', [
+      undoItem() || {c:'go', a:'hist', label:'Fix a result in History', ico:IC.fix},
+      'sep',
+      {c:'clear', label:comp ? 'Reset competition…' : 'Clear all courts…', ico:IC.trash, danger:true}
+    ])
     + '</div></div></div>';
 }
+// The lines of each sport's playing area seen from above, stretched to fit the
+// card. Badminton: doubles court with service lines and the net. Table tennis:
+// the table with its centre line. Squash: front wall at the top, short line,
+// half-court line and service boxes.
+function courtLines(sp){
+  const o = '<svg class="lines" preserveAspectRatio="none" aria-hidden="true" focusable="false" viewBox=';
+  if(sp === 'tt') return o + '"0 0 274 152.5"><rect class="edge" x="0" y="0" width="274" height="152.5"></rect><path d="M0 76.25H274"></path><path class="edge" d="M137 0V152.5"></path></svg>';
+  if(sp === 'squash') return o + '"0 0 64 97.5"><rect x="0" y="0" width="64" height="97.5"></rect><path class="wall" d="M0 0H64"></path><path d="M0 54.4H64M32 54.4V97.5"></path><rect x="0" y="54.4" width="16" height="16"></rect><rect x="48" y="54.4" width="16" height="16"></rect></svg>';
+  return o + '"0 0 134 61"><rect x="0" y="0" width="134" height="61"></rect><path d="M0 4.6H134M0 56.4H134M47.2 0V61M86.8 0V61M7.6 0V61M126.4 0V61M0 30.5H47.2M86.8 30.5H134"></path><path class="net" d="M67 0V61"></path></svg>';
+}
 function vCourts(){
-  const d = D, swap = !!d.swap, pick = d.swap && d.swap.pick;
+  const d = D, swap = !!d.swap, pick = d.swap && d.swap.pick, sp = d.s.sport, now = Date.now();
   const enough = d.players.filter(p => p.status === 'in').length >= per(d);
-  const onBreak = (d._brkEnd || 0) > Date.now();
+  const onBreak = (d._brkEnd || 0) > now;
   const lab = d.s.fmt === 'doubles' ? ['Team A','Team B'] : ['Player A','Player B'];
+  let wave = 0;
   const cards = d.courts.map((c, i) => {
     const m = c.m, done = isDone(m);
     const live = !!(m && !done && m.t1.length && (m.t2||[]).length);
     const half = !!(m && !done && m.t1.length && !(m.t2||[]).length);
     const brk = done && onBreak;
     const st = done ? (brk ? 'Break' : 'Final') : (live ? 'Live' : (half ? 'Needs challengers' : 'Open'));
-    const sc = done ? (brk ? 'var(--am)' : 'var(--mt2)') : (live ? 'var(--tl)' : (half ? 'var(--am)' : 'var(--mt2)'));
+    const sc = done ? (brk ? 'var(--am)' : 'var(--mt)') : (live ? 'var(--tl)' : (half ? 'var(--am)' : 'var(--mt)'));
     const can = !swap && live;
+    // A result recorded in the last moments gets the flash and the stamp;
+    // older ones just sit there, so changing page doesn't replay them.
+    const fresh = done && m.endedAt && now - m.endedAt < 2500;
+    // Courts filled together enter one after another.
+    const d0 = (m && !done && now - (m.st || 0) < 2500 ? wave++ : i) * 90;
     const side = (ids, label, s) => {
-      const opa = done ? (m.win === s ? '.82' : '.38') : '1';
-      const names = (ids || []).map(id => '<div class="pn' + (pick === id ? ' pick' : '') + '"'
+      const cls = ['side', s];
+      if(can) cls.push('live');
+      if(done){ cls.push(m.win === s ? 'won' : 'lost'); if(fresh && m.win === s) cls.push('fresh'); }
+      const names = (ids || []).map((id, j) => '<div class="pn' + (pick === id ? ' pick' : '') + '" style="--j:' + j + '"'
         + (swap && !done ? ' data-c="subPick" data-a="' + id + '" role="button" tabindex="0"' : '') + '>' + esc(nm(d,id)) + '</div>').join('');
-      return '<div class="side ' + s + (can ? ' live' : '') + '"'
-        + (can ? ' role="button" tabindex="0" data-c="win" data-a="' + c.id + '" data-v="' + s + '" aria-label="Record win for ' + label + '"' : '')
-        + ' style="opacity:' + opa + '">'
+      return '<div class="' + cls.join(' ') + '"'
+        + (can ? ' role="button" tabindex="0" data-c="win" data-a="' + c.id + '" data-v="' + s + '" aria-label="Record win for ' + label + ': ' + esc(tname(d, ids)) + '"' : '')
+        + '>'
         + '<div class="sl">' + label + '</div>' + names
         + (s === 'b' && half ? '<div class="waitc">Waiting for challengers</div>' : '')
         + (can ? '<div class="tapw"><i></i>Tap to win</div>' : '')
-        + (done ? '<div class="res" style="color:' + (m.win === s ? 'var(--tl)' : 'var(--mt2)') + '">' + (m.win === s ? 'Won' : 'Lost') + '</div>' : '')
+        + (done ? '<div class="res">' + (m.win === s ? 'Won' : 'Lost') + '</div>' : '')
         + '</div>';
     };
     const tags = (m && m.tags) || [];
     const showTag = tags.length > 0 && live;
     const body = m
-      ? '<div class="cbody">' + side(m.t1, lab[0], 'a') + '<div class="divd"></div>' + side(m.t2 || [], lab[1], 'b') + '</div>'
+      ? '<div class="cbody">' + courtLines(sp) + side(m.t1, lab[0], 'a') + '<div class="divd"></div>' + side(m.t2 || [], lab[1], 'b') + '</div>'
         + (brk ? '<div class="cfoot brk"><i></i>Break in progress · next round coming</div>' : '')
         + (showTag ? '<div class="cfoot">' + tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>' : '')
-      : '<div class="copen"><b>Court open</b><span>' + (isComp(d) ? 'Next fixture seats on Generate' : (enough ? 'Generate a round to fill it' : 'Add players on the Session tab first')) + '</span></div>';
-    return '<div class="court' + (half ? ' half' : '') + '" data-key="' + esc(c.id) + '-' + d.round + '" style="animation-delay:' + (i * 45) + 'ms">'
-      + '<div class="ctop"><span class="cno">Court <b>' + (i+1) + '</b></span><span class="cst"><span style="color:' + sc + '">' + st + '</span>'
+      : '<div class="copen">' + courtLines(sp) + '<b>Court open</b><span>' + (isComp(d) ? 'The next fixture goes here on Next round' : (enough ? 'Tap Next round to fill it' : 'Add players on the Session tab first')) + '</span></div>';
+    return '<div class="court' + (half ? ' half' : '') + '" data-key="' + esc(c.id) + '-' + (m ? (m.st || 0) : 'open') + '" style="--d:' + d0 + 'ms">'
+      + '<div class="ctop"><span class="cno">Court <b>' + (i+1) + '</b></span><span class="cst"><span' + (live ? ' class="lv"' : '') + ' style="color:' + sc + '">' + st + '</span>'
       + (done && m.hid ? '<button type="button" class="swapc" data-c="courtSwap" data-a="' + esc(m.hid) + '" title="Swap winner" aria-label="Swap the winner for this match">' + SWAPSVG + '</button>' : '')
       + '</span></div>' + body + '</div>';
   });
-  return '<div class="courts bal grow' + (swap ? ' subon' : '') + '" data-bal="286" data-k="courts">' + cards.join('') + '</div>';
+  return '<div class="courts bal grow sp-' + sp + (swap ? ' subon' : '') + '" data-bal="286" data-k="courts">' + cards.join('') + '</div>';
 }
 function vQueue(){
   const d = D, q = queue(d), swap = !!d.swap, pick = d.swap && d.swap.pick, comp = isComp(d);
@@ -1853,32 +2317,33 @@ function vQueue(){
       + (canPair ? ' draggable="true" data-drag="' + p.id + '"' : '')
       + ' title="' + (swap ? 'Tap to sub in' : (active ? 'Tap to set away' : 'Tap to bring back in')) + '">'
       + '<span class="pos">' + (active ? idx + 1 : '—') + '</span><span class="nm">' + esc(p.name) + '</span>'
-      + (part ? '' : '<span class="g">' + p.games + ' g</span>') + '</button>';
+      + (part ? '' : '<span class="g">' + plural(p.games, ' game', ' games') + '</span>') + '</button>';
   };
   const seen = new Set(), groups = [];
   list.forEach(p => {
     if(seen.has(p.id)) return;
     const mid = d.pairs[p.id], mate = mid ? list.find(x => x.id === mid) : null;
+    const st = activeIdx.has(p.id) ? 'in' : 'away';
     if(mate && !seen.has(mate.id)){
       seen.add(p.id); seen.add(mate.id);
-      groups.push('<div class="grp" data-key="q' + p.id + '">' + chip(p, 'pa')
+      groups.push('<div class="grp" data-key="q' + p.id + '" data-st="' + st + '">' + chip(p, 'pa')
         + '<button type="button" class="unp" data-c="unpair" data-a="' + p.id + '" title="Unpair" aria-label="Unpair this doubles team"><span>⇆</span></button>'
         + chip(mate, 'pb') + '</div>');
-    } else { seen.add(p.id); groups.push('<div class="grp" data-key="q' + p.id + '">' + chip(p) + '</div>'); }
+    } else { seen.add(p.id); groups.push('<div class="grp" data-key="q' + p.id + '" data-st="' + st + '">' + chip(p) + '</div>'); }
   });
   const empty = q.length === 0 && away.length === 0;
   return '<div class="card col">'
     + '<div class="ch"><h2>' + (comp ? 'Off court' : 'Queue') + '</h2><span class="cnt">' + q.length + '</span></div>'
-    + '<div class="cb"><div class="chips">' + groups.join('')
+    + '<div class="cb"><div class="chips" data-flip>' + groups.join('')
     + (empty ? '<div class="qempty">Nobody waiting. Add players on the Session tab.</div>' : '') + '</div></div></div>';
 }
 function vStandings(){
   const rows = standings(D);
   return '<div class="card col" style="overflow:hidden">'
     + '<div class="ch"><h2>Standings</h2><span class="eb">' + ST[D.s.style].n + '</span></div>'
-    + '<div class="scroll-x"><table class="tbl"><thead><tr><th style="width:34px">#</th><th class="l">Team</th><th>P</th><th>W</th><th>L</th></tr></thead><tbody>'
-    + rows.map((r,i) => '<tr><td class="rk" style="color:' + rankCol(i) + '">' + (i+1) + '</td><td class="nm">' + esc(r.name) + '<span>' + esc(r.pool) + '</span></td>'
-      + '<td>' + r.p + '</td><td class="w">' + r.w + '</td><td class="lo">' + r.l + '</td></tr>').join('')
+    + '<div class="scroll-x"><table class="tbl"><thead><tr><th style="width:34px">#</th><th class="l">Team</th><th>P</th><th>W</th><th>L</th></tr></thead><tbody data-flip>'
+    + rows.map((r,i) => '<tr data-key="st' + esc(r.id) + '"><td class="rk" style="color:' + rankCol(i) + '">' + (i+1) + '</td><td class="nm">' + esc(r.name) + '<span>' + esc(r.pool) + '</span></td>'
+      + '<td data-num>' + r.p + '</td><td class="w" data-num>' + r.w + '</td><td class="lo" data-num>' + r.l + '</td></tr>').join('')
     + '</tbody></table></div></div>';
 }
 function vBracket(){
@@ -1910,17 +2375,21 @@ function vDash(){
   const n = per(d), enough = d.players.filter(p => p.status === 'in').length >= n;
   const stand = comp && d.comp && st === 'league';
   const bracket = comp && d.comp && (st === 'tour' || d.comp.fin);
-  let h = '<div class="vh"><h1>Courts</h1><p>Tap the winning side of a court to record the result. ' + roundNo(d) + ' · ' + ST[st].n + '.</p></div>';
+  const phone = U.w < 620;
+  // Phones lead with the courts: the clock becomes one pinned bar and the
+  // round controls fold into it.
+  let h = phone ? '<h1 class="vis-hide">Courts</h1>' + vClock()
+    : '<div class="vh"><h1>Courts</h1><p>Tap the winning side of a court to record the result. ' + roundNo(d) + ' · ' + ST[st].n + '.</p></div>';
   if(d.comp && d.comp.champ){
     h += '<div class="champ"><div class="first">1st</div><div><div class="cl">' + ST[st].n + ' champion</div><div class="cn">' + esc(d.comp.champ) + '</div></div>'
       + '<button type="button" class="btn" data-c="newComp">New competition</button></div>';
   }
   if(!enough){
     h += '<div class="alert"><span class="bang" aria-hidden="true">!</span><span class="at">No players added yet</span>'
-      + '<span class="ab">You need ' + n + ' in for one ' + (s.fmt === 'doubles' ? 'doubles' : 'singles') + ' court. Add names on the Session tab, then come back and generate.</span>'
+      + '<span class="ab">You need ' + n + ' in for one ' + (s.fmt === 'doubles' ? 'doubles' : 'singles') + ' court. Add names on the Session tab, then tap Next round.</span>'
       + '<button type="button" class="btn" data-c="go" data-a="sess">Add players</button></div>';
   }
-  h += '<div class="two">' + vClock() + vRound() + '</div>';
+  if(!phone) h += '<div class="two">' + vClock() + vRound() + '</div>';
   if(d.swap){
     h += '<div class="subbar"><span>Sub mode is on, so scoring is paused. Tap a player on court, then tap who takes their place.</span>'
       + '<button type="button" data-c="subTog">Done</button></div>';
@@ -1983,11 +2452,15 @@ function styleRows(d){
   ];
 }
 const CARD_D = {casual:'Fair rotation', kotc:'Winners stay', tour:'Knockout draw', league:'Round robin'};
+// Search and sort only show once the list is long enough to need them, and a
+// hidden search never filters.
+const MANY = 8;
 function sessList(d){
   let list = [...d.players];
-  const f = U.fq.p.toLowerCase();
+  const many = d.players.length >= MANY;
+  const f = many ? U.fq.p.toLowerCase() : '';
   if(f) list = list.filter(p => p.name.toLowerCase().indexOf(f) >= 0);
-  const so = U.fs2.p;
+  const so = many ? U.fs2.p : 'session';
   if(so === 'az') list.sort((a,b) => a.name.localeCompare(b.name));
   else if(so === 'za') list.sort((a,b) => b.name.localeCompare(a.name));
   else if(so === 'games') list.sort((a,b) => b.games - a.games || a.name.localeCompare(b.name));
@@ -2001,7 +2474,7 @@ function options(cur, list){ return list.map(([v,l]) => '<option value="' + v + 
 // Top to bottom in the order a session runs: who is playing, how the games
 // work, generate, then file the session at the end.
 function vSess(){
-  return '<div class="vh"><h1>Session</h1><p>Add who is playing, set up the games, then generate a round.</p></div>'
+  return '<div class="vh"><h1>Session</h1><p>Add who is playing, pick how the games work, then tap Next round.</p></div>'
     + vPlayers() + vGameSettings() + vReady() + vSeason();
 }
 function vPlayers(){
@@ -2016,7 +2489,7 @@ function vPlayers(){
     return '<button type="button" class="' + cls.join(' ') + '" data-c="pchip" data-a="' + p.id + '" draggable="true" data-drag="' + p.id + '"'
       + ' aria-pressed="' + (selMode ? isSel : p.status === 'in') + '">'
       + (selMode ? '<span class="ck"></span>' : '') + '<span class="dot"></span>' + esc(p.name)
-      + (!part && p.games ? '<span class="g">' + p.games + 'g</span>' : '') + '</button>';
+      + (!part && p.games ? ' <span class="g">' + plural(p.games, ' game', ' games') + '</span>' : '') + '</button>';
   };
   const seen = new Set(), groups = [];
   list.forEach(p => {
@@ -2024,19 +2497,22 @@ function vPlayers(){
     const mid = d.pairs[p.id], mate = mid ? list.find(x => x.id === mid) : null;
     if(mate && !seen.has(mate.id)){
       seen.add(p.id); seen.add(mate.id);
-      groups.push('<div class="grp" data-key="s' + p.id + '">' + chip(p, 'pa')
+      groups.push('<div class="grp" data-key="s' + p.id + '" data-st="' + p.status + mate.status + '">' + chip(p, 'pa')
         + '<button type="button" class="unp lg" data-c="unpair" data-a="' + p.id + '" title="Unpair" aria-label="Unpair this doubles team"><span>⇆</span></button>'
         + chip(mate, 'pb') + '</div>');
-    } else { seen.add(p.id); groups.push('<div class="grp" data-key="s' + p.id + '">' + chip(p) + '</div>'); }
+    } else { seen.add(p.id); groups.push('<div class="grp" data-key="s' + p.id + '" data-st="' + p.status + '">' + chip(p) + '</div>'); }
   });
   const selName = sel.length === 1 ? ((Pl(d, sel[0]) || {}).name || '') : '';
-  return '<div class="card ps"><div class="ch"><h2>Playing this session</h2>'
-    + '<input class="fld q" type="search" aria-label="Search players in this session" placeholder="Search players" value="' + esc(U.fq.p) + '" data-i="fq" data-a="p">'
-    + '<select class="fld so" aria-label="Sort the player list" data-i="fs2" data-a="p" data-value="' + U.fs2.p + '">'
-    + options(U.fs2.p, [['session','In session first'],['az','A to Z'],['za','Z to A'],['games','Most games'],['wins','Most wins']]) + '</select>'
-    + '<input class="fld ad" aria-label="Add player by name" placeholder="Add player" autocomplete="off" value="' + esc(U.nameIn) + '" data-i="nameIn" data-enter="addPlayer">'
-    + '<button type="button" class="btn p s ab" data-c="addPlayer">Add</button>'
-    + '<button type="button" class="btn s st' + (selMode ? ' p' : '') + '" data-c="selTog" aria-pressed="' + selMode + '">' + (selMode ? 'Done' : 'Select') + '</button></div>'
+  const all = d.players.length, ins = d.players.filter(p => p.status === 'in').length;
+  return '<div class="card ps"><div class="ch"><h2>Players</h2>'
+    + '<span class="eb">' + (all ? ins + ' in · ' + (all - ins) + ' away' : '') + '</span>'
+    + (all ? '<button type="button" class="btn s cpt' + (selMode ? ' p' : '') + '" data-c="selTog" aria-pressed="' + selMode + '">' + (selMode ? 'Done' : 'Select') + '</button>' : '')
+    + '</div>'
+    + '<div class="addr"><input class="fld ad" aria-label="Add a player by name" placeholder="' + (all ? 'Add a player' : 'Type a name, or paste a list with commas') + '" autocomplete="off" value="' + esc(U.nameIn) + '" data-i="nameIn" data-enter="addPlayer">'
+    + '<button type="button" class="btn p ab" data-c="addPlayer">Add</button></div>'
+    + (all >= MANY ? '<div class="ptools"><input class="fld q" type="search" aria-label="Search players in this session" placeholder="Search players" value="' + esc(U.fq.p) + '" data-i="fq" data-a="p">'
+      + '<select class="fld so" aria-label="Sort the player list" data-i="fs2" data-a="p" data-value="' + U.fs2.p + '">'
+      + options(U.fs2.p, [['session','In session first'],['az','A to Z'],['za','Z to A'],['games','Most games'],['wins','Most wins']]) + '</select></div>' : '')
     + (selMode ? '<div class="selbar"><span class="n">' + sel.length + ' selected</span>'
       + '<button type="button" class="btn" data-c="selAll">Select all</button>'
       + '<button type="button" class="btn" data-c="selClear">Clear</button>'
@@ -2046,39 +2522,50 @@ function vPlayers(){
       + (sel.length === 1 ? '<input class="fld" aria-label="New name" placeholder="' + esc(selName || 'New name') + '" value="' + esc(U.ren) + '" data-i="ren" data-enter="renSave" maxlength="40">'
         + '<button type="button" class="btn t" data-c="renSave">Rename</button>' : '')
       + '<button type="button" class="btn d" data-c="selRemove">Remove</button></div>' : '')
-    + '<div class="cb"><div class="chint">' + (selMode
-      ? 'Selection mode. Tap names to select them, then use the actions above. Tap Done to go back to switching players in and out.'
-      : 'Tap a name to switch them in or out. Drag one name onto another to lock a doubles team. Locked pairs never get split up.') + '</div>'
-    + '<div class="chips">' + groups.join('')
-    + (groups.length ? '' : '<div class="noply">' + (d.players.length ? 'Nobody matches that search.' : 'No players yet. Type a name above, or paste a whole list separated by commas.') + '</div>')
+    + '<div class="cb">' + (all ? '<div class="chint">' + (selMode
+      ? 'Tap names to select them, then use the actions above. Tap Done to go back to switching players in and out.'
+      : 'Tap a name to switch them in or out.' + (d.s.fmt === 'doubles' ? ' Drag one name onto another to lock a doubles team.' : '')) + '</div>' : '')
+    + '<div class="chips" data-flip>' + groups.join('')
+    + (groups.length ? '' : '<div class="noply">' + (all ? 'Nobody matches that search.' : 'Nobody added yet. Add the first name above.') + '</div>')
     + '</div></div></div>';
 }
 function vGameSettings(){
   const d = D, s = d.s, o = s.o, st = s.style, locked = !!(d.comp && d.comp.phase !== 'done');
   const styles = '<div class="sbar" role="group" aria-label="Play style">' + ['casual','kotc','tour','league'].map(k => '<button type="button" class="stc" data-c="style" data-a="' + k + '" aria-pressed="' + (st === k) + '">'
     + '<span class="n">' + ST[k].n + '</span><span class="d">' + CARD_D[k] + '</span></button>').join('') + '</div>';
+  const adv = !!U.adv;
+  const hint = {casual:'Rounds target, games cap, rest ratio, who plays who', kotc:'Win cap, cooldown, challengers, who plays who',
+    tour:'Seeding, third place, consolation bracket', league:'Rounds, pools, finals'}[st];
+  // The everyday choices stay in view. Everything else folds away under
+  // More rules, which starts shut each time the page loads.
   return '<div class="card gset"><div class="ch"><h2>Game settings</h2><span class="eb">' + (locked ? 'Matches locked' : 'Saved automatically') + '</span></div>'
     + styles + '<div class="gsg">'
-    + gpanel(ST[st].n + ' rules', '', styleRows(d))
-    + gpanel('Format and courts', '', [
+    + gpanel('Sport and courts', '', [
+      field('Sport', seg('sport', s.sport, Object.keys(SPORTS).map(k => ({l:SPORTS[k].n, v:k})), false, 'w3 dp'), 'Sets the court drawing and the scoreboard rules'),
       field('Format', seg('fmt', s.fmt, [{l:'Doubles',v:'doubles'},{l:'Singles',v:'singles'}], locked, 'dp'), locked ? 'Locked while a competition runs' : 'Two a side, or one on one'),
-      field('Courts', stepper('courts', d.courts.length, 'courts'), 'How many courts are in play'),
-      field('Warn before dropping courts', sw('opt', 'courtWarn', o.courtWarn, 'Warn before dropping courts'), 'Ask before removing a court with a match on it'),
-      field('Confirm score corrections', sw('opt', 'lockScores', o.lockScores, 'Confirm score corrections'), 'Ask before swapping a winner in History')
+      field('Courts', stepper('courts', d.courts.length, 'courts'), 'How many courts are in play')
     ])
     + gpanel('Match clock', '', [
-      field('Match length', stepper('len', s.len + 'm', 'match length'), 'How long each match lasts'),
+      field('Match length', stepper('len', s.len + ' min', 'match length'), 'How long each match lasts'),
       field('Break between rounds', stepper('brk', fmtBrk(s.brk), 'break'), 'Used when Auto-advance is on'),
-      field('Auto-advance timer', sw('opt', 'auto', o.auto, 'Auto-advance timer'), 'Generate the next round at zero'),
-      field('Sound alert', sw('opt', 'sound', o.sound, 'Sound alert'), 'Beep when the clock hits zero')
+      field('Auto-advance timer', sw('opt', 'auto', o.auto, 'Auto-advance timer'), 'Start the next round at zero')
     ])
+    + '</div>'
+    + '<button type="button" class="foldb" data-c="advTog" aria-expanded="' + adv + '" aria-controls="st-adv"><span><b>More rules</b><small>' + hint + '</small></span>' + IC.chev + '</button>'
+    + '<div class="fold' + (adv ? ' open' : '') + '" id="st-adv"><div><div class="gsg">'
+    + gpanel(ST[st].n + ' rules', '', styleRows(d))
     + gpanel('Who plays who', isComp(d) ? 'Casual and King of the Court only' : '', [
       field('New opponents', sw('opt', 'newOpp', o.newOpp, 'New opponents'), 'Avoid repeat matchups'),
       field('Avoid recent partners', sw('opt', 'noPtn', o.noPtn, 'Avoid recent partners'), 'Don’t repeat doubles teammates'),
       field('Skill-balanced', sw('opt', 'skill', o.skill, 'Skill-balanced'), 'Group by win record'),
       field('Rest priority', sw('opt', 'rest', o.rest, 'Rest priority'), 'Whoever waited longest gets on first')
     ])
-    + '</div></div>';
+    + gpanel('Checks and sound', '', [
+      field('Warn before dropping courts', sw('opt', 'courtWarn', o.courtWarn, 'Warn before dropping courts'), 'Ask before removing a court with a match on it'),
+      field('Confirm score corrections', sw('opt', 'lockScores', o.lockScores, 'Confirm score corrections'), 'Ask before swapping a winner in History'),
+      field('Sound alert', sw('opt', 'sound', o.sound, 'Sound alert'), 'Beep when the clock hits zero')
+    ])
+    + '</div></div></div></div>';
 }
 function vReady(){
   const d = D, s = d.s, st = s.style, comp = isComp(d);
@@ -2092,7 +2579,7 @@ function vReady(){
     + '<div class="nums"><div class="num"><b>' + d.players.length + '</b><span>Total</span></div>'
     + '<div class="num"><b style="color:var(--tl)">' + ins + '</b><span>In session</span></div>'
     + '<div class="num"><b style="color:var(--am)">' + need + '</b><span>Needed now</span></div></div>'
-    + '<button type="button" class="gen" data-c="gen"' + (warn ? ' disabled' : '') + '>' + (comp && !d.comp ? 'Start ' + ST[st].n : 'Generate next round') + '</button>'
+    + '<button type="button" class="gen" data-c="gen"' + (warn ? ' disabled' : '') + '>' + (comp && !d.comp ? 'Start ' + ST[st].n : 'Next round') + '</button>'
     + '</div></div>';
 }
 function vSeason(){
@@ -2112,13 +2599,30 @@ function vSeason(){
 /* ---------- scoreboard ---------- */
 // Each side is its own size container, so the digits grow to fill whatever
 // room the side has: wide halves on a laptop, stacked halves on a phone.
+// Whether a side has won the game, or would win it with the next point, under
+// the chosen sport's rules: first to the target, two clear, and badminton's
+// cap at 30 where the next point wins whatever the gap.
+function game(a, b, sp){
+  const wins = (x, y) => (x >= sp.to && x - y >= 2) || (sp.cap > 0 && x >= sp.cap);
+  if(wins(a, b)) return {won:'a', gp:{}};
+  if(wins(b, a)) return {won:'b', gp:{}};
+  return {won:null, gp:{a:wins(a + 1, b), b:wins(b + 1, a)}};
+}
 function vScore(){
-  const sb = D.sb, fs = U.fs;
-  const side = (k, name, val) => '<div class="sbs ' + k + '">'
-    + '<button type="button" class="sbp" data-c="sbPt" data-a="' + k + '" aria-label="Point to ' + esc(name) + ', score ' + val + '"></button>'
-    + '<div class="sn">' + esc(name) + '</div><div class="sd" style="--n:' + Math.max(2, String(val).length) + '">' + val + '</div>'
-    + '<button type="button" class="un" data-c="sbUndo" data-a="' + k + '" aria-label="Undo a point for ' + esc(name) + '">Undo</button></div>';
-  return (fs ? '' : '<div class="vh"><h1>Scoreboard</h1><p>Tap a side to add a point. Press F for fullscreen, Escape to leave it.</p></div>')
+  const sb = D.sb, fs = U.fs, sp = SPORTS[D.s.sport], g = game(sb.a, sb.b, sp);
+  // Every child is keyed, and the score's key is its value, so each point
+  // swaps in a fresh number that flips down into place.
+  const side = (k, name, val) => {
+    const won = g.won === k, gp = !!g.gp[k];
+    return '<div class="sbs ' + k + (gp ? ' gp' : '') + (won ? ' won' : '') + '">'
+      + '<button type="button" class="sbp" data-key="bp' + k + '" data-c="sbPt" data-a="' + k + '" aria-label="Point to ' + esc(name) + ', score ' + val + (won ? ', game won' : gp ? ', game point' : '') + '"></button>'
+      + '<div class="sn" data-key="sn' + k + '">' + esc(name) + '</div>'
+      + (won ? '<span class="gpb" data-key="gw' + k + '" aria-hidden="true">Game</span>' : gp ? '<span class="gpb" data-key="gp' + k + '" aria-hidden="true">Game point</span>' : '')
+      + '<div class="sd" data-key="sd' + k + val + '" style="--n:' + Math.max(2, String(val).length) + '">' + val + '</div>'
+      + '<button type="button" class="un" data-key="un' + k + '" data-c="sbUndo" data-a="' + k + '" aria-label="Undo a point for ' + esc(name) + '">Undo</button></div>';
+  };
+  return (fs ? '' : '<div class="vh"><h1>Scoreboard</h1><p>' + sp.n + ': ' + sp.rule.toLowerCase() + '. Tap a side to add a point.'
+      + (U.kbd ? ' Press F for fullscreen, Escape to leave it.' : '') + '</p></div>')
     + '<div class="sbg">' + side('a', sb.na, sb.a) + '<div class="sbvs"><span>Vs</span></div>' + side('b', sb.nb, sb.b) + '</div>'
     + '<div class="sbb"><button type="button" class="btn" data-c="sbReset">Reset 0-0</button>'
     + '<button type="button" class="btn" data-c="sbSwap">Swap sides</button>'
@@ -2137,32 +2641,42 @@ function vStats(){
   else if(so === 'streak') rows.sort((a,b) => b.st - a.st);
   else if(so === 'az') rows.sort((a,b) => a.name.localeCompare(b.name));
   else rows.sort((a,b) => b.w - a.w || b.pctN - a.pctN);
-  const all = d.players;
+  // Only people who have played count for the tiles, so a fresh roster
+  // doesn't crown someone "most active" on zero games.
+  const all = d.players.filter(p => p.games > 0);
+  const played = all.length > 0 || d.hist.length > 0;
+  const head = '<div class="vh"><h1>Stats</h1><p>Updates the moment a result is recorded.</p>'
+    + (played ? menu('stats', 'More stats actions', [undoItem(), {c:'statsReset', label:'Reset all stats…', ico:IC.trash, danger:true}]) : '') + '</div>';
+  if(!played){
+    const go = d.players.length ? ['dash', 'Go to Courts', 'Tap the winning side of a court and the table fills itself in here.']
+      : ['sess', 'Add players', 'Add players on the Session tab, fill the courts, then tap the winning side of a court. Results land here.'];
+    return head + '<div class="card grow empty2"><div class="ei">' + IC.stats + '</div><b>No results yet</b><p>' + go[2] + '</p>'
+      + '<button type="button" class="btn p" data-c="go" data-a="' + go[0] + '">' + go[1] + '</button></div>';
+  }
   const active = all.slice().sort((a,b) => b.games - a.games)[0];
-  const best = all.filter(p => p.games >= 1).sort((a,b) => (b.wins/b.games) - (a.wins/a.games))[0];
+  const best = all.slice().sort((a,b) => (b.wins/b.games) - (a.wins/a.games) || b.games - a.games)[0];
   const strk = all.slice().sort((a,b) => (b.best||0) - (a.best||0))[0];
   const cards = [
     [d.hist.length, 'Matches played', d.gn ? 'Game ' + d.gn + ' most recent' : 'Nothing yet'],
-    [active ? active.games : 0, 'Most active', active ? active.name : '-'],
-    [best && best.games ? Math.round(best.wins/best.games*100) + '%' : '0%', 'Top win rate', best ? best.name : '-'],
-    [strk ? (strk.best || 0) : 0, 'Longest streak', strk ? strk.name : '-']
+    [active ? active.games : 0, 'Most games', active ? active.name : '-'],
+    [best ? Math.round(best.wins/best.games*100) + '%' : '0%', 'Top win rate', best ? best.name : '-'],
+    [strk ? (strk.best || 0) : 0, 'Longest streak', strk && strk.best ? strk.name : 'No wins yet']
   ];
   const wide = U.w >= 720;
-  return '<div class="vh"><h1>Stats</h1><p>Every recorded result feeds this leaderboard automatically.</p>'
-    + '<button type="button" class="btn s d" data-c="statsReset">Reset all stats</button></div>'
-    + '<div class="bal" data-bal="190|4,2,1">' + cards.map(c => '<div class="sum"><b>' + c[0] + '</b><div class="k">' + c[1] + '</div><div class="s">' + esc(c[2]) + '</div></div>').join('') + '</div>'
-    + '<div class="card col grow" style="overflow:hidden"><div class="ch lbh"><h2>Leaderboard</h2>'
+  return head
+    + '<div class="bal" data-bal="150|4,2">' + cards.map(c => '<div class="sum"><b data-num>' + c[0] + '</b><div class="k">' + c[1] + '</div><div class="s">' + esc(c[2]) + '</div></div>').join('') + '</div>'
+    + '<div class="card col grow" style="overflow:hidden"><div class="ch lbh"><h2>All players</h2>'
     + '<input type="search" class="fld" aria-label="Search the leaderboard" placeholder="Search players" value="' + esc(U.fq.s) + '" data-i="fq" data-a="s">'
     + '<select class="fld" aria-label="Sort the leaderboard" data-i="fs2" data-a="s" data-value="' + so + '">'
     + options(so, [['wins','Most wins'],['pct','Win rate'],['games','Most games'],['streak','Streak'],['az','A to Z']]) + '</select></div>'
     + (rows.length ? '<div class="scroll-x"><table class="tbl" style="min-width:min(100%,560px)"><thead><tr><th style="width:38px">#</th><th class="l">Player</th><th>Played</th><th>Won</th><th>Lost</th><th>Win %</th>'
-      + (wide ? '<th>Streak</th><th>Best</th>' : '') + '</tr></thead><tbody>'
+      + (wide ? '<th>Streak</th><th>Best</th>' : '') + '</tr></thead><tbody data-flip>'
       + rows.map((r,i) => {
         const stt = r.st > 0 ? 'W' + r.st : r.st < 0 ? 'L' + Math.abs(r.st) : '-';
         const stc = r.st > 0 ? 'color:var(--tl);background:color-mix(in srgb,var(--tl) 12%,transparent)' : r.st < 0 ? 'color:var(--rd);background:rgba(255,111,97,.12)' : 'color:var(--mt2)';
         return '<tr data-key="r' + r.id + '"><td class="rk" style="color:' + rankCol(i) + '">' + (i+1) + '</td><td class="nm">' + esc(r.name) + '</td>'
-          + '<td>' + r.p + '</td><td class="w">' + r.w + '</td><td class="lo">' + r.l + '</td><td>' + (r.p ? Math.round(r.pctN*100) + '%' : '-') + '</td>'
-          + (wide ? '<td><span class="strk" style="' + stc + '">' + stt + '</span></td><td class="lo">' + r.best + '</td>' : '') + '</tr>';
+          + '<td data-num>' + r.p + '</td><td class="w" data-num>' + r.w + '</td><td class="lo" data-num>' + r.l + '</td><td data-num>' + (r.p ? Math.round(r.pctN*100) + '%' : '-') + '</td>'
+          + (wide ? '<td><span class="strk" style="' + stc + '">' + stt + '</span></td><td class="lo" data-num>' + r.best + '</td>' : '') + '</tr>';
       }).join('') + '</tbody></table></div>'
       : '<div class="empty"><b>No records yet</b>Play a round and results will land here.</div>')
     + '</div>';
@@ -2196,12 +2710,13 @@ function vHist(){
     + '<div class="hcf"><span>' + (h.fmt === 'doubles' ? 'Doubles' : 'Singles') + ' · ' + esc(h.lbl) + ' · ' + ms(h.dur) + '</span>'
     + '<button type="button" data-c="hswap" data-a="' + esc(h.id) + '">⇆ Swap winner</button></div></div>');
   return '<div class="vh"><h1>History</h1><p>Every match played today. Tap Swap winner if a result went down the wrong way.</p>'
-    + '<button type="button" class="btn s d" data-c="histClear">Clear history</button></div>'
-    + '<div class="hctl"><input type="search" class="fld" aria-label="Search match history" placeholder="Search player, style, court" value="' + esc(U.fq.h) + '" data-i="fq" data-a="h">'
+    + (d.hist.length ? menu('hist', 'More history actions', [undoItem(), {c:'histClear', label:'Clear history…', ico:IC.trash, danger:true}]) : '') + '</div>'
+    + (!d.hist.length ? '<div class="card grow empty2"><div class="ei">' + IC.hist + '</div><b>No matches yet</b><p>Every result you record on Courts shows up here, newest first, with a Swap winner button in case one went down the wrong way.</p>'
+      + '<button type="button" class="btn p" data-c="go" data-a="dash">Go to Courts</button></div>' : '<div class="hctl"><input type="search" class="fld" aria-label="Search match history" placeholder="Search player, style, court" value="' + esc(U.fq.h) + '" data-i="fq" data-a="h">'
     + '<select class="fld" aria-label="Sort match history" data-i="fs2" data-a="h" data-value="' + so + '">' + options(so, [['new','Newest first'],['old','Oldest first'],['long','Longest match']]) + '</select></div>'
     + (cards.length ? '<div class="bal ctr" data-bal="318|fit">' + cards.join('') + '</div>'
       + (more ? '<div class="hmore" id="st-hmore" aria-hidden="true"></div>' : '')
-      : '<div class="empty hempty grow"><b>' + (d.hist.length ? 'No matches found' : 'No matches yet') + '</b>' + (d.hist.length ? 'Try a different search.' : 'Results appear here the moment you tap a winning side.') + '</div>');
+      : '<div class="empty hempty grow"><b>No matches found</b>Try a different search.</div>'));
 }
 
 /* ---------- about ---------- */
@@ -2226,14 +2741,15 @@ function vAbout(){
     + '<div class="card col sty"><div class="ch"><h2>The four play styles</h2></div><div class="cb sty-list">'
     + ['casual','kotc','tour','league'].map(k => '<div class="sty-i"><span class="ini">' + ST[k].n[0] + '</span><div><h3>' + ST[k].n + '</h3><p>' + STYLE_DESC[k] + '</p></div></div>').join('')
     + '</div></div>'
-    + '<div class="card col keys"><div class="ch"><h2>Keyboard shortcuts</h2><button type="button" class="btn s cpt" data-c="resetKeys">Reset to defaults</button></div>'
+    + (U.kbd ? '' : '</div>')
+    + (!U.kbd ? '' : '<div class="card col keys"><div class="ch"><h2>Keyboard shortcuts</h2><button type="button" class="btn s cpt" data-c="resetKeys">Reset to defaults</button></div>'
     + '<div class="cb"><p class="kp">Click a key badge, then press the key you want. Letters, numbers, Space, Enter and Esc can be assigned. Click the badge again to cancel.</p>'
     + (U.kmsg ? '<div class="kmsg" role="alert">' + esc(U.kmsg) + '</div>' : '')
     + '<div class="bal kgrid g8" data-bal="176|3,1">' + KEYS.map(([id, what]) => {
       const on = U.listen === id;
       return '<div class="kr' + (on ? ' on' : '') + '"><span>' + what + '</span><button type="button" data-c="listen" data-a="' + id + '" title="Click, then press a key" aria-label="' + what + ': ' + (on ? 'press a key' : keyLabel(b[id])) + '">'
         + (on ? 'Press a key' : keyLabel(b[id])) + '</button></div>';
-    }).join('') + '</div></div></div></div>'
+    }).join('') + '</div></div></div></div>')
     + '<div class="card"><div class="ch"><h2>Saving and your data</h2><a class="btn s cpt" href="privacy.html">Privacy and terms</a></div>'
     + '<div class="cb"><div class="bal g8" data-bal="220|3,1">' + DATA_NOTES.map(n => '<div class="dn"><h3>' + n[0] + '</h3><p>' + n[1] + '</p></div>').join('') + '</div></div></div>';
 }
@@ -2249,23 +2765,13 @@ const HOME_FOR = [
 ];
 function vHome(ui){
   const z = ui.zoom ? ' style="zoom:' + ui.zoom + '"' : '';
-  const steps = [['01','Add the players'],['02','Pick a play style'],['03','Play and score']];
   return '<div class="home" role="dialog" aria-modal="true" aria-label="SmashTrack home screen" data-key="home">'
     + '<div class="home-bar"' + z + '><div class="in"><div>' + brand(false) + '</div>'
     + '<div class="hr"><nav class="nav" aria-label="Sections">' + navBtns(true) + '</nav>'
-    + '<button type="button" class="gear" data-c="setTog" aria-haspopup="dialog" aria-expanded="' + !!U.settings + '">Settings</button></div>'
+    + '<button type="button" class="gear" data-c="setTog" aria-haspopup="dialog" aria-expanded="' + !!U.settings + '">' + GEAR + '<span>Settings</span></button></div>'
     + vSettings() + '</div></div>'
     + '<div class="home-main"' + z + '>'
-    + '<section class="hhero" aria-labelledby="st-h1"><span class="hwm" aria-hidden="true">SMASHTRACK</span>'
-    + '<p class="hey">Tournament Coordinator</p>'
-    + '<h1 id="st-h1">Run badminton, table tennis and squash sessions from one screen</h1>'
-    + '<p class="hlede">Type in who turned up and it works out who plays who, fills the courts, runs the match clock and keeps the standings up to date.</p>'
-    + '<button type="button" class="hgo" data-c="start">Get started</button>'
-    + '<ol class="hsteps" aria-label="How it works">' + steps.map(s => '<li><b>' + s[0] + '</b>' + s[1] + '</li>').join('') + '</ol>'
-    + '<div class="hfoot"><span>Nothing is stored on a server. Everything stays in this browser, and you can download a season file from the Session tab.</span>'
-    + '<span>Keyboard shortcuts run the clock, rounds and scoring; change them on the About tab.</span>'
-    + '<span>by Keshav</span></div>'
-    + '</section>'
+    + vHero()
     + '<section class="hfor" aria-labelledby="st-for-h"><div class="hfor-h"><h2 id="st-for-h">What SmashTrack is for</h2>'
     + '<p>Running a club or school session means deciding who plays who, keeping every court busy, timing matches and remembering who won. SmashTrack does that bookkeeping, for casual nights and for competitions.</p></div>'
     + '<div class="bal" data-bal="240|4,2,1" style="--g:16px">' + HOME_FOR.map(c => '<div class="hfc"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>').join('') + '</div>'
@@ -2273,6 +2779,333 @@ function vHome(ui){
     + '</section>'
     + '</div></div>';
 }
+/* ---------- home: live demo ----------
+   A miniature of the Courts page plays the three steps on a loop: names go
+   in, Next round fills the courts, a winner is tapped. Visitors can tap a
+   side themselves. The whole hero is data-own: the renderer leaves it alone
+   after the first draw, and this code keeps it up to date. It pauses off
+   screen, in a background tab and on Pause; with reduced motion it shows
+   still frames instead. */
+const DEMO_SPORTS = [['badminton','Badminton'],['tt','Table tennis'],['squash','Squash']];
+const DEMO_NAMES = ['Aroha','Ben','Chloe','Daniel','Ella','Finn','Grace','Hemi','Isla','Jack'];
+const DEMO_STEPS = [
+  ['Add the players', 'Type names, or paste a whole list.'],
+  ['Tap Next round', 'Fair games fill every court.'],
+  ['Tap the winner', 'The standings update themselves.']
+];
+const DEMO_LEN = [4800, 4000, 5200];
+const DEMO_TYPE = DEMO_NAMES.join(', ');
+const HFLOOR = '<svg class="hfl" viewBox="0 0 134 61" aria-hidden="true" focusable="false">'
+  + '<rect pathLength="1" x="0" y="0" width="134" height="61"></rect><path pathLength="1" d="M0 4.6H134M0 56.4H134"></path>'
+  + '<path pathLength="1" d="M7.6 0V61M126.4 0V61"></path><path pathLength="1" d="M47.2 0V61M86.8 0V61"></path>'
+  + '<path pathLength="1" d="M0 30.5H47.2M86.8 30.5H134"></path><path class="net" pathLength="1" d="M67 -3V64"></path></svg>';
+function vDemo(){
+  const side = s => '<div class="dm-side ' + s + '"><span class="dm-n"></span><span class="dm-n"></span><i class="dm-tap">Tap to win</i><i class="dm-res"></i></div>';
+  const court = i => '<div class="dm-court"><div class="dm-ch"><b>Court ' + (i + 1) + '</b><span class="dm-st">Open</span></div>'
+    + '<div class="dm-body">' + courtLines('badminton') + side('a') + side('b') + '</div></div>';
+  return '<div class="hdemo sp-badminton" id="st-demo" aria-hidden="true">'
+    + '<div class="dm-bar"><span class="dm-ring"><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"></circle><circle class="prg" cx="22" cy="22" r="19"></circle></svg><i class="dm-pi">' + IC.play + '</i></span>'
+    + '<span class="dm-time"><b>12:00</b><span>Paused · Round 1</span></span><span class="dm-next">Next round</span></div>'
+    + '<div class="dm-courts">' + court(0) + court(1) + '</div>'
+    + '<div class="dm-q"><div class="dm-in"><span class="dm-ph">Add a player</span><span class="dm-tw"><span class="dm-ty"></span></span><i class="dm-caret"></i></div>'
+    + '<div class="dm-chips"></div><div class="dm-toast"><span class="tk"></span><span class="dm-tm"></span><b class="dm-undo">Undo</b></div></div>'
+    + '<span class="dm-finger"></span></div>';
+}
+function vHero(){
+  return '<section class="hhero sp-badminton" data-own aria-labelledby="st-h1"><div class="hfloor" aria-hidden="true">' + HFLOOR + '</div>'
+    + '<div class="hgrid"><div class="hcopy">'
+    + '<h1 id="st-h1"><span class="vis-hide">Run badminton, table tennis and squash sessions from one screen</span>'
+    + '<span class="hl" aria-hidden="true"><span class="hw" style="--i:0">Run</span><span class="hrot"><span class="hrw">Badminton</span></span>'
+    + ['sessions','from','one','screen'].map((w, i) => '<span class="hw" style="--i:' + (i + 2) + '">' + w + '</span>').join(' ') + '</span></h1>'
+    + '<p class="hlede">Type in who turned up. SmashTrack works out fair games, fills every court, runs the match clock and keeps the standings.</p>'
+    + '<div class="hcta"><button type="button" class="hgo" data-c="start">Get started</button><span class="hno">Free. No account needed.</span></div></div>'
+    + '<div class="hstage"><div class="hdev">' + vDemo() + '</div>'
+    + '<div class="hcap"><p>Live demo. Tap either side of a court to pick the winner.</p>'
+    + '<button type="button" class="dm-pause" data-c="demoPause" aria-label="Pause the demo">' + IC.pause + '<span>Pause</span></button></div>'
+    + '<ol class="hsteps2" aria-label="How it works">' + DEMO_STEPS.map((s, i) => '<li class="hs' + (i ? '' : ' on') + '">'
+      + '<button type="button" class="hsb" data-c="demoStep" data-a="' + i + '" aria-label="Show step ' + (i + 1) + ' in the demo"></button>'
+      + '<b class="hsn" aria-hidden="true">' + (i + 1) + '</b><div><strong>' + s[0] + '</strong><p>' + s[1] + '</p></div>'
+      + '<i class="hsbar" aria-hidden="true"><i></i></i></li>').join('') + '</ol></div></div>'
+    + '<div class="hfoot"><span>Nothing is stored on a server. Everything stays in this browser, and you can download a season file from the Session tab.</span>'
+    + (U.kbd ? '<span>Keyboard shortcuts run the clock, rounds and scoring; change them on the About tab.</span>' : '')
+    + '<span>by Keshav</span></div></section>';
+}
+
+const DM = {el:null, hero:null, q:null, run:0, paused:false, vis:true, act:0, sport:0, loops:0, round:1, cs:'',
+  clock:0, last:0, raf:0, waits:new Set(), frozen:new Set(), io:null, px:0, py:0, mf:0};
+const DM_STOP = {stop:true};
+const dmCatch = e => { if(e !== DM_STOP) throw e; };
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const dmHeld = () => DM.paused || !DM.vis || document.hidden;
+// One frame loop keeps the demo's own clock, which stands still while the
+// demo is held. Every wait and tween runs off it.
+function dmTick(now){
+  if(!DM.el || !DM.el.isConnected){ DM.raf = 0; return; }
+  const dt = DM.last ? Math.min(64, now - DM.last) : 0; DM.last = now;
+  if(!dmHeld()) DM.clock += dt;
+  DM.waits.forEach(w => {
+    if(w.run !== DM.run){ DM.waits.delete(w); w.rej(DM_STOP); return; }
+    const k = Math.min(1, (DM.clock - w.t0) / w.ms);
+    if(w.fn) w.fn(k);
+    if(k >= 1){ DM.waits.delete(w); w.res(); }
+  });
+  DM.raf = requestAnimationFrame(dmTick);
+}
+function dmWait(ms, run, fn){
+  return new Promise((res, rej) => { if(run !== DM.run) rej(DM_STOP); else DM.waits.add({ms:Math.max(1, ms), run, fn, t0:DM.clock, res, rej}); });
+}
+// Called after every redraw: starts the demo when the home appears and stops
+// it when the home goes.
+function demoMount(){
+  const el = $('st-demo');
+  if(el === DM.el) return;
+  DM.run++;
+  DM.waits.forEach(w => w.rej(DM_STOP)); DM.waits.clear(); DM.frozen.clear();
+  if(DM.io){ DM.io.disconnect(); DM.io = null; }
+  DM.el = el;
+  if(!el) return;
+  const h = DM.hero = el.closest('.hhero'), qa = s => Array.from(el.querySelectorAll(s));
+  DM.q = {
+    time:el.querySelector('.dm-time b'), lbl:el.querySelector('.dm-time span'), ring:el.querySelector('.dm-ring'), prg:el.querySelector('.dm-ring .prg'),
+    pi:el.querySelector('.dm-pi'), next:el.querySelector('.dm-next'), inp:el.querySelector('.dm-in'), ty:el.querySelector('.dm-ty'),
+    chips:el.querySelector('.dm-chips'), toast:el.querySelector('.dm-toast'), tm:el.querySelector('.dm-tm'), finger:el.querySelector('.dm-finger'),
+    courts:qa('.dm-court').map(c => ({el:c, st:c.querySelector('.dm-st'), body:c.querySelector('.dm-body'), state:'open',
+      sides:{a:c.querySelector('.dm-side.a'), b:c.querySelector('.dm-side.b')}})),
+    steps:Array.from(h.querySelectorAll('.hs')), pause:h.querySelector('.dm-pause'), rot:h.querySelector('.hrot')
+  };
+  el.addEventListener('click', dmTapSide);
+  h.addEventListener('pointermove', dmMove);
+  h.addEventListener('pointerleave', dmLeave);
+  if(window.IntersectionObserver){
+    DM.io = new IntersectionObserver(es => { DM.vis = es[es.length - 1].isIntersecting; dmHold(); }, {threshold:0.2});
+    DM.io.observe(el);
+  }
+  DM.paused = false; DM.vis = true; DM.loops = 0; DM.sport = 0; DM.cs = '';
+  dmHold();
+  if(!DM.raf){ DM.last = 0; DM.raf = requestAnimationFrame(dmTick); }
+  if(RM.matches) dmStill(2); else dmPlay(0, false);
+}
+document.addEventListener('visibilitychange', () => { if(DM.el) dmHold(); });
+// Holding freezes running animations where they are; letting go resumes them.
+function dmHold(){
+  if(!DM.el) return;
+  const held = dmHeld(), an = DM.el.getAnimations ? DM.el.getAnimations({subtree:true}) : [];
+  if(held) an.forEach(a => { if(a.playState === 'running'){ a.pause(); DM.frozen.add(a); } });
+  else { DM.frozen.forEach(a => { if(a.playState === 'paused') a.play(); }); DM.frozen.clear(); }
+  const b = DM.q && DM.q.pause;
+  if(b && b.dataset.p !== String(DM.paused)){
+    b.dataset.p = String(DM.paused);
+    b.setAttribute('aria-label', DM.paused ? 'Play the demo' : 'Pause the demo');
+    b.innerHTML = (DM.paused ? IC.play : IC.pause) + '<span>' + (DM.paused ? 'Play' : 'Pause') + '</span>';
+  }
+}
+async function dmPlay(i, prep){
+  const run = ++DM.run;
+  if(prep){ dmPrep(i); if(i === 2) dmClockRun(run, 540, DEMO_LEN[2] - 700); }
+  try{ for(;;){ await DM_ACTS[i](run); i = (i + 1) % 3; } }
+  catch(e){ dmCatch(e); }
+}
+// Reduced motion: no loop, just the frame for the chosen step.
+function dmStill(i){
+  DM.run++;
+  dmPrep(i);
+  dmStep(i, 0);
+  const q = DM.q;
+  if(i === 0){ q.inp.classList.add('on', 'typing'); q.ty.textContent = 'Aroha, Ben, Chloe, Daniel'; }
+  if(i === 1) dmToast('10 players added');
+  if(i === 2){ dmClockSet(312, 'run'); dmWin(0, 'a'); }
+}
+// Puts the demo in the state a step starts from, so any step can be jumped to.
+function dmPrep(i){
+  DM.el.getAnimations({subtree:true}).forEach(a => { if(a.id === 'dm') a.cancel(); });
+  dmReset();
+  if(i >= 1) dmChips(DEMO_NAMES, false);
+  if(i >= 2){ dmFill(false); dmChips(DEMO_NAMES.slice(8), false); dmLive(); dmClockSet(540, 'run'); dmToast('2 courts seated'); }
+}
+function dmStep(i, run){
+  DM.act = i;
+  DM.q.steps.forEach((li, j) => {
+    li.classList.toggle('on', j === i);
+    const b = li.querySelector('.hsbar i'); if(b) b.style.transform = 'scaleX(' + (j < i ? 1 : 0) + ')';
+  });
+  const bar = DM.q.steps[i] && DM.q.steps[i].querySelector('.hsbar i');
+  if(bar && run) dmWait(DEMO_LEN[i], run, k => { bar.style.transform = 'scaleX(' + k.toFixed(3) + ')'; }).catch(dmCatch);
+}
+function dmReset(){
+  const q = DM.q;
+  q.courts.forEach(c => {
+    c.state = 'open'; c.el.classList.remove('live', 'clr'); c.st.className = 'dm-st'; c.st.textContent = 'Open'; c.st.style.animationDelay = '';
+    ['a', 'b'].forEach(s => { const sd = c.sides[s]; sd.className = 'dm-side ' + s; sd.querySelectorAll('.dm-n').forEach(n => { n.textContent = ''; }); sd.querySelector('.dm-res').textContent = ''; });
+  });
+  q.chips.textContent = ''; q.ty.textContent = ''; q.inp.classList.remove('on', 'typing'); q.next.classList.remove('press');
+  q.finger.classList.remove('vis', 'tap');
+  dmToast(null);
+  DM.round = 1; dmClockSet(720, 'paused');
+}
+function dmClockSet(sec, st){
+  const q = DM.q;
+  q.time.textContent = mmss(sec);
+  q.prg.style.strokeDashoffset = (RING * (1 - sec / 720)).toFixed(2);
+  if(DM.cs === st + (sec <= 60)) return;
+  DM.cs = st + (sec <= 60);
+  q.ring.classList.toggle('amber', st === 'run' && sec <= 60);
+  q.ring.classList.toggle('zero', st === 'zero');
+  q.lbl.textContent = (st === 'zero' ? 'Time’s up' : st === 'run' ? 'Running' : 'Paused') + ' · Round ' + DM.round;
+  q.pi.innerHTML = st === 'run' ? IC.pause : IC.play;
+}
+// A time-lapse: the 12-minute clock runs down over a few seconds and buzzes.
+function dmClockRun(run, from, ms){
+  dmWait(ms, run, k => dmClockSet(Math.round(from * (1 - k)), k >= 1 ? 'zero' : 'run')).catch(dmCatch);
+}
+function dmChips(names, pop){
+  const box = DM.q.chips; box.textContent = '';
+  names.forEach((n, i) => {
+    const c = document.createElement('span'); c.className = 'dm-chip' + (pop ? ' new' : ''); c.textContent = n;
+    if(pop) c.style.animationDelay = i * 55 + 'ms';
+    box.appendChild(c);
+  });
+}
+const DM_SLOTS = [[0,'a',0],[0,'a',1],[0,'b',0],[0,'b',1],[1,'a',0],[1,'a',1],[1,'b',0],[1,'b',1]];
+// Seats the first eight from the queue. Animated, each name flies from its
+// chip to its place on court.
+function dmFill(anim){
+  const q = DM.q, chips = Array.from(q.chips.children);
+  DM_SLOTS.forEach(([ci, s, j], k) => {
+    const slot = q.courts[ci].sides[s].querySelectorAll('.dm-n')[j], chip = chips[k];
+    slot.textContent = DEMO_NAMES[k];
+    if(!anim || !chip || RM.matches) return;
+    const a = chip.getBoundingClientRect(), b = slot.getBoundingClientRect();
+    slot.animate([{transform:'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(.62)', opacity:.5}, {transform:'none', opacity:1}],
+      {duration:640, delay:k * 75, easing:EZ, fill:'backwards', id:'dm'});
+    chip.animate([{opacity:1}, {opacity:0, transform:'scale(.6)'}], {duration:240, delay:k * 75, easing:'ease-out', fill:'forwards', id:'dm'});
+  });
+}
+// After seating: the empty chips go and the two still waiting slide up.
+function dmQueueAfter(){
+  const box = DM.q.chips, kids = Array.from(box.children), keep = kids.slice(8), was = keep.map(c => c.getBoundingClientRect().left);
+  kids.slice(0, 8).forEach(c => c.remove());
+  keep.forEach((c, i) => { const dx = was[i] - c.getBoundingClientRect().left; if(dx && !RM.matches) c.animate([{transform:'translateX(' + dx + 'px)'}, {transform:'none'}], {duration:420, easing:EZ, id:'dm'}); });
+}
+function dmLive(){
+  DM.q.courts.forEach((c, i) => { c.state = 'live'; c.el.classList.add('live'); c.st.className = 'dm-st lv'; c.st.style.animationDelay = i * 140 + 'ms'; c.st.textContent = 'Live'; });
+}
+function dmWin(ci, s){
+  const c = DM.q.courts[ci];
+  if(!c || c.state !== 'live') return false;
+  const w = c.sides[s], l = c.sides[s === 'a' ? 'b' : 'a'];
+  c.state = 'final'; c.el.classList.remove('live');
+  w.classList.add('won', 'fresh'); w.querySelector('.dm-res').textContent = 'Won';
+  l.classList.add('lost'); l.querySelector('.dm-res').textContent = 'Lost';
+  c.st.className = 'dm-st'; c.st.textContent = 'Final';
+  dmToast('Court ' + (ci + 1) + ': ' + Array.from(w.querySelectorAll('.dm-n')).map(n => n.textContent).join(' & ') + ' won', true);
+  return true;
+}
+function dmToast(m, act){
+  const t = DM.q.toast;
+  if(!m){ t.classList.remove('show', 'act'); return; }
+  DM.q.tm.textContent = m; t.classList.toggle('act', !!act);
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+}
+// Moves the fingertip onto an element and taps.
+async function dmTapAt(el, run){
+  const f = DM.q.finger, r = DM.el.getBoundingClientRect(), b = el.getBoundingClientRect();
+  if(!f.classList.contains('vis')){ f.style.transition = 'none'; f.style.setProperty('--fx', r.width * .5 + 'px'); f.style.setProperty('--fy', r.height + 20 + 'px'); void f.offsetWidth; f.style.transition = ''; }
+  f.style.setProperty('--fx', (b.left - r.left + b.width / 2) + 'px');
+  f.style.setProperty('--fy', (b.top - r.top + b.height / 2) + 'px');
+  f.classList.add('vis');
+  await dmWait(580, run);
+  f.classList.remove('tap'); void f.offsetWidth; f.classList.add('tap');
+  await dmWait(120, run);
+}
+function dmSport(i){
+  DM.sport = i;
+  const sp = DEMO_SPORTS[i][0], cls = DEMO_SPORTS.map(x => 'sp-' + x[0]);
+  [DM.el, DM.hero].forEach(x => { x.classList.remove(...cls); x.classList.add('sp-' + sp); });
+  DM.q.courts.forEach(c => { const o = c.body.querySelector('.lines'); if(o){ o.insertAdjacentHTML('beforebegin', courtLines(sp)); o.remove(); } });
+  const box = DM.q.rot;
+  box.querySelectorAll('.hrw.out').forEach(x => x.remove());
+  const old = box.lastElementChild, nw = document.createElement('span');
+  nw.className = 'hrw in'; nw.textContent = DEMO_SPORTS[i][1];
+  if(old){ old.classList.remove('in'); old.classList.add('out'); setTimeout(() => { if(old.isConnected) old.remove(); }, 700); }
+  box.appendChild(nw);
+}
+const DM_ACTS = [
+  // 1. Add who turned up: a list is typed in and every name pops into the queue.
+  async run => {
+    const t0 = DM.clock, q = DM.q;
+    dmStep(0, run);
+    if(DM.loops++) dmSport((DM.sport + 1) % DEMO_SPORTS.length);
+    if(q.courts.some(c => c.state !== 'open')){ q.courts.forEach(c => c.el.classList.add('clr')); dmToast(null); await dmWait(320, run); }
+    dmReset();
+    await dmWait(380, run);
+    q.inp.classList.add('on', 'typing');
+    for(let i = 1; i <= DEMO_TYPE.length; i++){ q.ty.textContent = DEMO_TYPE.slice(0, i); await dmWait(DEMO_TYPE[i - 1] === ' ' ? 70 : 24, run); }
+    await dmWait(320, run);
+    q.inp.classList.remove('on', 'typing'); q.ty.textContent = '';
+    dmChips(DEMO_NAMES, true);
+    dmToast(DEMO_NAMES.length + ' players added');
+    await dmWait(DEMO_LEN[0] - (DM.clock - t0), run);
+  },
+  // 2. Tap Next round: the button presses and eight names fly onto the courts.
+  async run => {
+    const t0 = DM.clock, q = DM.q;
+    dmStep(1, run);
+    if(q.chips.children.length < DEMO_NAMES.length) dmChips(DEMO_NAMES, false);
+    await dmWait(420, run);
+    q.next.classList.remove('press'); void q.next.offsetWidth; q.next.classList.add('press');
+    await dmWait(220, run);
+    dmToast(null);
+    dmFill(true);
+    await dmWait(8 * 75 + 660, run);
+    dmQueueAfter();
+    dmLive();
+    dmToast('2 courts seated');
+    dmClockRun(run, 720, DEMO_LEN[1] - (DM.clock - t0) + DEMO_LEN[2] - 700);
+    await dmWait(DEMO_LEN[1] - (DM.clock - t0), run);
+  },
+  // 3. Tap the winner: the fingertip taps a side on each court still live.
+  async run => {
+    const t0 = DM.clock, q = DM.q;
+    dmStep(2, run);
+    await dmWait(450, run);
+    for(const [ci, s] of [[0, 'a'], [1, 'b']]){
+      const c = q.courts[ci];
+      if(c.state !== 'live') continue;
+      await dmTapAt(c.sides[s], run);
+      dmWin(ci, s);
+      await dmWait(1150, run);
+    }
+    q.finger.classList.remove('vis');
+    await dmWait(DEMO_LEN[2] - (DM.clock - t0), run);
+  }
+];
+// Visitors can call a result themselves.
+function dmTapSide(e){
+  const sd = e.target.closest && e.target.closest('.dm-side');
+  if(!sd || !DM.q) return;
+  dmWin(DM.q.courts.findIndex(c => c.el.contains(sd)), sd.classList.contains('a') ? 'a' : 'b');
+}
+// With a mouse, the light follows the pointer and the demo leans toward it.
+function dmMove(e){
+  if(e.pointerType !== 'mouse' || RM.matches || !DM.el) return;
+  DM.px = e.clientX; DM.py = e.clientY;
+  if(DM.mf) return;
+  DM.mf = requestAnimationFrame(() => {
+    DM.mf = 0;
+    const h = DM.hero, el = DM.el; if(!h || !el || !el.isConnected) return;
+    const r = h.getBoundingClientRect();
+    h.style.setProperty('--mx', ((DM.px - r.left) / r.width * 100).toFixed(1) + '%');
+    h.style.setProperty('--my', ((DM.py - r.top) / r.height * 100).toFixed(1) + '%');
+    if(window.innerWidth < 960) return;
+    const d = el.parentElement.getBoundingClientRect(), dx = (DM.px - d.left) / d.width - .5, dy = (DM.py - d.top) / d.height - .5;
+    const cl = (v, m) => Math.max(-m, Math.min(m, v)).toFixed(2);
+    el.style.setProperty('--ry', cl(dx * 16, 10) + 'deg');
+    el.style.setProperty('--rx', cl(-dy * 12, 8) + 'deg');
+    el.style.setProperty('--gx', cl((dx + .5) * 100, 120) + '%');
+    el.style.setProperty('--gy', cl((dy + .5) * 100, 120) + '%');
+  });
+}
+function dmLeave(){ if(DM.el) ['--rx', '--ry', '--gx', '--gy'].forEach(p => DM.el.style.removeProperty(p)); }
 /* ---------- dialog, toasts ---------- */
 function vDlg(){
   const c = U.cfm; if(!c) return '';
@@ -2281,7 +3114,9 @@ function vDlg(){
     + '<div class="acts"><button type="button" class="btn" data-c="cfmCancel">Cancel</button><button type="button" class="btn ok" data-c="cfmOk">' + esc(c.okLabel) + '</button></div></div></div>';
 }
 function vToasts(){
-  return U.tst.map(t => '<div class="toast' + (t.kind ? ' ' + t.kind : '') + '" data-key="' + t.id + '">' + esc(t.m) + '</div>').join('');
+  return U.tst.map(t => '<div class="toast' + (t.kind ? ' ' + t.kind : '') + (t.act ? ' act' : '') + (t.out ? ' out' : '') + '" data-key="' + t.id + '">'
+    + '<span class="tk" aria-hidden="true"></span><span>' + esc(t.m) + '</span>'
+    + (t.act === 'undo' ? '<button type="button" class="tact" data-c="undo">Undo</button>' : '') + '</div>').join('');
 }
 
 /* =====================================================================
@@ -2290,7 +3125,7 @@ function vToasts(){
    ===================================================================== */
 const T = {auto:0, buzz:0};
 const $ = id => document.getElementById(id);
-let rq = 0, rqAll = false, rqParts = new Set(), cfmOpen = false, setOpen = false;
+let rq = 0, rqAll = false, rqParts = new Set(), cfmOpen = false, setOpen = false, menuOpen = null;
 
 function render(part){
   if(part) rqParts.add(part); else rqAll = true;
@@ -2322,8 +3157,11 @@ function morphKids(a, b){
 }
 function sync(el, nn){
   if(el.nodeType !== 1){ if(el.nodeValue !== nn.nodeValue) el.nodeValue = nn.nodeValue; return; }
+  // A data-own element is drawn once, then kept up to date by its own code.
+  if(el.hasAttribute('data-own')) return;
   // Balanced grids own their --cols; the template never sets their style.
-  const bal = el.hasAttribute('data-bal');
+  // So do elements the script positions itself (data-ostyle).
+  const bal = el.hasAttribute('data-bal') || el.hasAttribute('data-ostyle');
   const na = nn.attributes;
   for(let i = 0; i < na.length; i++){
     const at = na[i];
@@ -2367,13 +3205,16 @@ function balance(){
 }
 
 function vMain(ui){
+  // A page opened from a tab to its left slides in from the right, and back.
+  const dir = U.dir > 0 ? ' fr' : U.dir < 0 ? ' fl' : '';
   if(D.v === 'score'){
     const fs = U.fs;
     const st = fs ? (ui.unz ? 'zoom:' + ui.unz + ';' : '') : 'min-height:' + ui.sbh + ';';
-    return '<div class="sbv' + (fs ? ' fs' : '') + '" data-key="v-score-' + U.vk + '" style="animation:vIn .3s ease both;' + st + '">' + vScore() + '</div>';
+    const an = U.dir > 0 ? 'vInR' : U.dir < 0 ? 'vInL' : 'vIn';
+    return '<div class="sbv' + (fs ? ' fs' : '') + '" data-key="v-score-' + U.vk + '" style="animation:' + an + ' .34s var(--ez) both;' + st + '">' + vScore() + '</div>';
   }
   const fn = {dash:vDash, sess:vSess, stats:vStats, hist:vHist, about:vAbout}[D.v] || vDash;
-  return '<div class="view" data-key="v-' + D.v + '-' + U.vk + '">' + fn() + '</div>';
+  return '<div class="view' + dir + '" data-key="v-' + D.v + '-' + U.vk + '">' + fn() + '</div>';
 }
 function doRender(){
   rq = 0;
@@ -2387,7 +3228,9 @@ function doRender(){
   document.body.classList.toggle('phone', phone);
   document.documentElement.classList.toggle('lock', !!(U.welcome || U.fs));
   applyVars();
+  let fl = null;
   if(all){
+    fl = flipSnap();
     patch($('st-top'), vTop(ui));
     const main = $('st-main');
     if(main.style.zoom !== (ui.zoom || '')) main.style.zoom = ui.zoom || '';
@@ -2403,8 +3246,80 @@ function doRender(){
   }
   if(all || parts.has('toasts')) patch($('st-toasts'), vToasts());
   balance();
+  placeInd();
+  flipPlay(fl);
+  demoMount();
   focusFx();
   watchMore();
+}
+
+/* ---------- motion ----------
+   All of it answers something that just happened, and all of it is skipped
+   when the device asks for reduced motion. The CSS side handles entrances;
+   this side handles things that move between two states of the same page. */
+const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
+const EZ = 'cubic-bezier(.22,.7,.2,1)';
+// Before a redraw: where every keyed chip and row sits, and what each
+// counted number says.
+function flipSnap(){
+  if(RM.matches) return null;
+  const pos = new Map(), nums = new Map(), boxes = new Set();
+  document.querySelectorAll('#st-main [data-flip]').forEach(box => {
+    const kids = box.querySelectorAll(':scope > [data-key]');
+    if(kids.length > 160) return;
+    boxes.add(box);
+    kids.forEach(el => pos.set(el, {r:el.getBoundingClientRect(), st:el.getAttribute('data-st')}));
+  });
+  document.querySelectorAll('#st-main [data-num]').forEach(el => nums.set(el, el.textContent));
+  return {pos, nums, boxes};
+}
+// After it: slide what moved from its old spot, pop in what's new to a list
+// that was already showing, give a nudge to anything switched in or out, and
+// count changed numbers up to their new value.
+function flipPlay(s){
+  if(!s) return;
+  s.boxes.forEach(box => {
+    if(!box.isConnected) return;
+    box.querySelectorAll(':scope > [data-key]').forEach(el => {
+      const o = s.pos.get(el);
+      if(!o){ el.animate([{opacity:0, transform:'scale(.82)'}, {opacity:1, transform:'none'}], {duration:280, easing:EZ}); return; }
+      const r = el.getBoundingClientRect(), dx = o.r.left - r.left, dy = o.r.top - r.top;
+      if(Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{transform:'translate(' + dx + 'px,' + dy + 'px)'}, {transform:'none'}], {duration:360, easing:EZ});
+      else if(o.st !== el.getAttribute('data-st')) el.animate([{transform:'scale(1)'}, {transform:'scale(1.08)'}, {transform:'scale(1)'}], {duration:260, easing:EZ});
+    });
+  });
+  s.nums.forEach((was, el) => { if(el.isConnected && el.textContent !== was) countUp(el, was); });
+}
+function countUp(el, was){
+  const to = el.textContent, node = el.firstChild;
+  el.animate([{backgroundColor:'rgba(196,181,253,.26)'}, {backgroundColor:'rgba(196,181,253,0)'}], {duration:1100, easing:'ease-out'});
+  const a = parseFloat(was), b = parseFloat(to), unit = /%$/.test(to) ? '%' : '';
+  if(!node || node.nodeType !== 3 || !/^\d+%?$/.test(to) || !isFinite(a) || a === b) return;
+  const t0 = performance.now(), dur = 520;
+  const step = now => {
+    if(!node.isConnected) return;
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    node.nodeValue = k < 1 ? Math.round(a + (b - a) * e) + unit : to;
+    if(k < 1) requestAnimationFrame(step);
+  };
+  node.nodeValue = was;
+  requestAnimationFrame(step);
+}
+// Slides each tab bar's highlight under the open tab. The first placement
+// jumps straight there; after that it glides.
+function placeInd(){
+  document.querySelectorAll('.navi').forEach(box => {
+    const ind = box.querySelector(':scope > .nind'); if(!ind) return;
+    const b = box.querySelector('[aria-current=page]');
+    if(!b || !b.offsetWidth){ ind.style.opacity = '0'; return; }
+    const tr = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
+    if(!ind._ready) ind.style.transition = 'none';
+    ind.style.transform = tr;
+    ind.style.width = b.offsetWidth + 'px';
+    ind.style.height = b.offsetHeight + 'px';
+    ind.style.opacity = '1';
+    if(!ind._ready){ ind._ready = true; ind.getBoundingClientRect(); requestAnimationFrame(() => { ind.style.transition = ''; }); }
+  });
 }
 // Loads the next batch of history cards when the end of the list nears.
 let moreIO = null, moreEl = null;
@@ -2439,6 +3354,16 @@ function focusFx(){
     const back = U.preCfm; U.preCfm = null;
     if(back && back.isConnected && back.focus) try{ back.focus({preventScroll:true}); }catch(e){}
   }
+  // Menus: opened from the keyboard, focus goes to the first item; closed
+  // with Escape, it goes back to the button that opened it.
+  const mo = U.menu ? U.menu + ':' + U.menuN : null;
+  if(mo && mo !== menuOpen){
+    menuOpen = mo;
+    if(U.menuKbd){ const it = document.querySelector('#st-menu [role=menuitem]'); if(it) it.focus({preventScroll:true}); }
+  } else if(!mo && menuOpen){
+    const id = menuOpen.split(':')[0]; menuOpen = null;
+    if(U.menuReturn){ U.menuReturn = false; const b = document.querySelector('.mbtn[data-a="' + id + '"]'); if(b) b.focus({preventScroll:true}); }
+  }
   const so = !!U.settings;
   if(so && !setOpen){
     setOpen = true;
@@ -2452,10 +3377,10 @@ function focusFx(){
 function applyVars(){
   const r = document.documentElement, light = D.theme === 'light';
   r.dataset.theme = light ? 'light' : 'dark';
-  const ac = P.accent;
-  const vars = {
+  const ac = P.accent, a = ACC[ac.toLowerCase()];
+  const vars = a ? {'--ac':a.ac, '--ac2':a.ac2, '--acl':light ? a.acL : a.acl} : {
     '--ac':ac, '--ac2':shade(ac, -0.18),
-    '--acl':light ? (ac.toLowerCase() === '#4a0d67' ? '#5b2183' : shade(ac, 0.12)) : shade(ac, 0.55)
+    '--acl':light ? shade(ac, 0.12) : shade(ac, 0.55)
   };
   Object.keys(vars).forEach(k => { if(r.style.getPropertyValue(k) !== vars[k]) r.style.setProperty(k, vars[k]); });
   const m = document.querySelector('meta[name=theme-color]');
@@ -2470,11 +3395,26 @@ function shade(hex, amt){
 }
 
 /* ---------- feedback ---------- */
-function toast(m, kind){
+// One message at a time: a new one replaces the last. A message carrying an
+// action (Undo) stays longer. Repeats merge: the same text twice reads "×2",
+// and keyed messages add up their counts ("4 players added").
+function toast(m, kind, o){
+  o = o || {};
+  const cur = U.tst[0] && !U.tst[0].out ? U.tst[0] : null;
+  let n = o.n || 0, x = 1, text = m;
+  if(cur && o.key && cur.key === o.key){ n += cur.n; text = o.fmt(n); }
+  else if(cur && !o.key && !o.act && !cur.act && cur.b === m){ x = cur.x + 1; text = m + ' ×' + x; }
   const id = uid();
-  U.tst = [...U.tst, {id, m, kind}].slice(-4);
+  U.tst = [{id, m:text, b:m, kind, act:o.act || null, key:o.key || null, n, x}];
   render('toasts');
-  setTimeout(() => { U.tst = U.tst.filter(t => t.id !== id); render('toasts'); }, 2600);
+  clearTimeout(T.toast); clearTimeout(T.toastOut);
+  const life = o.act ? 7000 : Math.min(6500, 2600 + text.length * 30);
+  T.toast = setTimeout(() => {
+    const t = U.tst[0]; if(!t || t.id !== id) return;
+    U.tst = [Object.assign({}, t, {out:true})];
+    render('toasts');
+    T.toastOut = setTimeout(() => { if(U.tst[0] && U.tst[0].id === id){ U.tst = []; render('toasts'); } }, 220);
+  }, life);
 }
 function ask(title, body, okLabel, onOk){
   // Captured before the redraw, while the opening control still has focus.
@@ -2494,17 +3434,21 @@ function trapTab(e){
 
 /* ---------- navigation ---------- */
 function go(v){
-  U.settings = false;
+  U.settings = false; U.menu = null;
   if(v !== 'score' && U.fs){ U.fs = false; fsReal(false); }
   if(v === 'hist' && D.v !== 'hist') U.histN = 120;
   if(D.v === v){ render(); return; }
+  const ix = k => VIEWS.findIndex(x => x[0] === k);
+  U.dir = ix(v) > ix(D.v) ? 1 : -1;
+  // A plain message belongs to the page it came from. One with Undo stays.
+  if(U.tst.length && !U.tst[0].act) U.tst = [];
   set(d => { d.v = v; }, null, null, true);
   window.scrollTo(0, 0);
 }
 function dismissHome(){
   try{ localStorage.setItem(WK, '1'); }catch(e){}
   try{ sessionStorage.setItem(HK, '1'); }catch(e){}
-  U.welcome = false; U.settings = false; U.vk++;
+  U.welcome = false; U.settings = false; U.dir = 0; U.vk++;
   render();
 }
 function homeOnLoad(){
@@ -2512,6 +3456,7 @@ function homeOnLoad(){
 }
 function escape(){
   if(U.cfm) closeDlg();
+  else if(U.menu) setU({menu:null, menuReturn:true});
   else if(U.settings) setU({settings:false, setReturn:true});
   else if(U.fs) fsSet(false);
 }
@@ -2560,7 +3505,7 @@ function timeUp(){
     const wait = 500 + (D.s.brk || 0) * 60000;
     // Recorded so the courts can say a break is running rather than sitting
     // there looking stalled.
-    set(x => { x._brkEnd = Date.now() + wait; });
+    clockSet(x => { x._brkEnd = Date.now() + wait; });
     // Auto-advance rolls straight on; anything still unscored is abandoned
     // without a prompt, because nobody is standing at the screen to answer.
     T.auto = setTimeout(() => { if(D.s.o.auto) nextRound_(); }, wait);
@@ -2727,7 +3672,19 @@ const C = {
   // goes straight to the courts.
   start: () => { dismissHome(); go(D.players.length ? 'dash' : 'sess'); },
   home: () => setU({welcome:true, settings:false}),
-  setTog: (el, e) => setU({settings:!U.settings, setKbd:e.detail === 0}),
+  setTog: (el, e) => setU({settings:!U.settings, setKbd:e.detail === 0, menu:null}),
+  // "More" menus; a keyboard press (detail 0) puts focus on the first item.
+  menu: (el, e) => { const id = el.dataset.a; setU({menu:U.menu === id ? null : id, menuN:(U.menuN || 0) + 1, menuKbd:e.detail === 0, settings:false}); },
+  undo: () => doUndo(),
+  advTog: () => setU({adv:!U.adv}),
+  demoPause: () => { DM.paused = !DM.paused; dmHold(); },
+  demoStep: el => {
+    if(!DM.el) return;
+    const i = +el.dataset.a;
+    if(RM.matches){ dmStill(i); return; }
+    DM.paused = false; dmHold(); dmPlay(i, true);
+  },
+  sport: el => { const v = el.dataset.a; if(D.s.sport !== v) set(x => { x.s.sport = v; }); },
   setGo: el => { if(U.welcome) dismissHome(); go(el.dataset.a); },
   setHome: () => setU({settings:false, welcome:true}),
   pref: el => { const k = el.dataset.a; setPref(k, el.dataset.v ? el.dataset.v : !P[k]); },
@@ -2735,9 +3692,9 @@ const C = {
   testBuzz: () => { unlockAudio(); beep(); },
   // clock and rounds
   tPlay: () => timerToggle(),
-  tReset: () => set(x => { x._invite = false; x.t.run = false; x.t.left = x.t.len; }),
-  tPlus: () => set(x => { x._invite = false; x.t.left += 60; if(x.t.run) x.t.end = Date.now() + x.t.left*1000; }),
-  tMinus: () => set(x => { x._invite = false; x.t.left = Math.max(0, x.t.left - 60); if(x.t.run) x.t.end = Date.now() + x.t.left*1000; }),
+  tReset: () => clockSet(x => { x._invite = false; x.t.run = false; x.t.left = x.t.len; }),
+  tPlus: () => clockSet(x => { x._invite = false; x.t.left += 60; if(x.t.run) x.t.end = Date.now() + x.t.left*1000; }),
+  tMinus: () => clockSet(x => { x._invite = false; x.t.left = Math.max(0, x.t.left - 60); if(x.t.run) x.t.end = Date.now() + x.t.left*1000; }),
   gen: () => nextRound(),
   subTog: () => swapToggle(),
   clear: () => clearCourts(),
@@ -2800,11 +3757,11 @@ const C = {
   sbSwap: () => SB.swap(),
   fsTog: () => fsSet(!U.fs),
   // stats and history
-  statsReset: () => ask('Reset all stats?', 'Every played, won, lost and streak count goes back to zero. Players and match history stay exactly as they are.', 'Reset stats',
-    () => set(x => x.players.forEach(p => { p.games = 0; p.wins = 0; p.losses = 0; p.streak = 0; p.best = 0; }), 'Stats reset')),
+  statsReset: () => ask('Reset all stats?', 'Every played, won, lost and streak count goes back to zero. Players and match history stay exactly as they are. You can undo this straight after.', 'Reset stats',
+    () => risky('stats reset', 'Stats put back', 'Stats reset', x => x.players.forEach(p => { p.games = 0; p.wins = 0; p.losses = 0; p.streak = 0; p.best = 0; }))),
   hswap: el => { const h = D.hist.find(x => x.id === el.dataset.a); if(!h) return; if(h.comp) toast('Competition results follow the bracket. Reset the round instead.', 'bad'); else hswap(h.id); },
-  histClear: () => ask('Clear match history?', 'All ' + D.hist.length + ' recorded matches are deleted. Player stats stay as they are.', 'Clear history',
-    () => set(x => { x.hist = []; }, 'History cleared')),
+  histClear: () => ask('Clear match history?', 'All ' + D.hist.length + ' recorded matches are deleted. Player stats stay as they are. You can undo this straight after.', 'Clear history',
+    () => risky('history clear', 'History put back', 'History cleared', x => { x.hist = []; })),
   // about
   resetKeys: () => resetKeys(),
   listen: el => { const id = el.dataset.a; setU({listen:U.listen === id ? null : id, kmsg:''}); },
@@ -2816,10 +3773,22 @@ const C = {
 document.addEventListener('click', e => {
   const t = e.target;
   if(U.settings && !(t.closest && t.closest('#st-set, .gear'))) setU({settings:false});
+  if(U.menu && !(t.closest && t.closest('.mwrap'))) setU({menu:null});
   const el = t.closest && t.closest('[data-c]');
   if(!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+  // Picking a menu item closes the menu and hands focus back to its button
+  // first, so a confirmation that follows returns focus somewhere sensible.
+  if(el.getAttribute('role') === 'menuitem'){
+    const w = el.closest('.mwrap'), b = w && w.querySelector('.mbtn');
+    U.menu = null;
+    if(b) b.focus({preventScroll:true});
+    render();
+  }
   const f = C[el.getAttribute('data-c')];
   if(f) f(el, e);
+});
+document.addEventListener('focusin', e => {
+  if(U.menu && !(e.target.closest && e.target.closest('.mwrap'))) setU({menu:null});
 });
 document.addEventListener('input', e => {
   const el = e.target, k = el.dataset && el.dataset.i;
@@ -2858,11 +3827,22 @@ function onKey(e){
   if(e.defaultPrevented) return;
   const t = e.target;
   if(U.cfm && e.key === 'Tab'){ trapTab(e); return; }
+  // Arrow keys walk an open menu. (Tabbing out of it closes it: see focusin.)
+  if(U.menu && !U.cfm && /^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)){
+    const items = Array.from(document.querySelectorAll('#st-menu [role=menuitem]'));
+    if(items.length){
+      e.preventDefault();
+      let i = items.indexOf(document.activeElement);
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : e.key === 'ArrowDown' ? (i + 1) % items.length : (i <= 0 ? items.length - 1 : i - 1);
+      items[i].focus();
+      return;
+    }
+  }
   if(t && t.dataset && t.dataset.enter && e.key === 'Enter'){ e.preventDefault(); const f = C[t.dataset.enter]; if(f) f(t, e); return; }
   if(t && (/^(input|textarea|select|option)$/i.test(t.tagName) || t.isContentEditable)) return;
   // A real Escape always gets you out of a dialog, the settings panel or
   // fullscreen, whatever it happens to be bound to.
-  if(e.key === 'Escape' && (U.cfm || U.fs || U.settings)){ e.preventDefault(); escape(); return; }
+  if(e.key === 'Escape' && (U.cfm || U.fs || U.settings || U.menu)){ e.preventDefault(); escape(); return; }
   // Tap areas that are not real buttons still answer Enter and Space when
   // someone has tabbed to them.
   if((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.dataset.c && t.tagName !== 'BUTTON'){
@@ -2901,6 +3881,7 @@ function runAct(id){
 }
 
 /* ---------- start-up ---------- */
+const FINE = window.matchMedia ? matchMedia('(hover:hover) and (pointer:fine)') : {matches:true};
 function boot(){
   P = loadPrefs();
   D = load();
@@ -2908,11 +3889,16 @@ function boot(){
     w:window.innerWidth, welcome:homeOnLoad(), settings:false, setKbd:false, setReturn:false,
     fs:false, selMode:false, sel:[], nameIn:'', ren:'',
     fq:{p:'', s:'', h:''}, fs2:{p:'session', s:'wins', h:'new'},
-    listen:null, kmsg:'', tst:[], cfm:null, preCfm:null, saveErr:null, buzz:null, vk:0, brkSeen:0, histN:120
+    listen:null, kmsg:'', tst:[], cfm:null, preCfm:null, saveErr:null, buzz:null, vk:0, brkSeen:0, histN:120,
+    menu:null, menuN:0, menuKbd:false, menuReturn:false, adv:false, undo:null, keepUndo:false, dir:0, kbd:FINE.matches
   };
+  // Keyboard hints only show where there is a keyboard and mouse to use them.
+  if(FINE.addEventListener) FINE.addEventListener('change', () => setU({kbd:FINE.matches}));
+  // The embedded fonts can land after the first layout and shift the tabs.
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
   window.addEventListener('keydown', onKey);
   ['fullscreenchange','webkitfullscreenchange'].forEach(t => document.addEventListener(t, () => { if(!fsEl() && U.fs) setU({fs:false}); }));
-  window.addEventListener('resize', () => { if(U.w !== window.innerWidth){ U.w = window.innerWidth; render(); } else balance(); });
+  window.addEventListener('resize', () => { if(U.w !== window.innerWidth){ U.w = window.innerWidth; render(); } else { balance(); placeInd(); } });
   // Left attached for the whole session on purpose: a phone suspends the
   // context again every time the screen sleeps.
   ['pointerdown','touchend','keydown','click'].forEach(t => window.addEventListener(t, unlockAudio, {passive:true, capture:true}));
@@ -2934,7 +3920,7 @@ function boot(){
       const w = Math.round(en[0].contentRect.width);
       if(w === lastW) return;
       lastW = w;
-      if(window.innerWidth !== U.w) render(); else balance();
+      if(window.innerWidth !== U.w) render(); else { balance(); placeInd(); }
     }).observe($('st-main'));
   }
   render();
